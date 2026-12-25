@@ -46,3 +46,6 @@ One line each: the decision and why. Newest at the bottom.
 41. **Accessibility pass was a code review with tests.** Fixed: code field focus for screen readers, done days read aloud, countdown no longer announced every second, progress bar and field errors named, 3:1 borders on fields, checkboxes and radios, scrolling bottom sheets, decorative icons hidden. Nothing was checked with TalkBack on a phone.
 42. **Privacy wording.** "We don't share or sell your data" became "we don't sell your data", because partner totals and the service providers make "share" inaccurate. The page names the providers, the AI condition and partner totals. It gives no contact address because none has been agreed.
 43. **Privacy page is in the app only.** A public web copy is still needed for a Play Store listing.
+44. **Brief Section 14 not found.** The brief was not in the repository, on the machine, or in Drive, Notion or email. `docs/ACCEPTANCE.md` says so and assesses a list taken from the README and the close-out request, without claiming to be Section 14.
+45. **Package patch updates not applied.** `expo-doctor` asks for 10 patch updates. They cannot be tested on a device in this run, so they are left for the next build.
+46. **README age range.** The README promised ages 2 to 12; only 2 to 5 exists, and the README now says so.

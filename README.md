@@ -2,13 +2,15 @@
 
 **Breaking the Cycle of Childhood Opportunity Gaps**
 
+**Version 1.0.0. Not yet ready for families:** no AI model has been run, no pilot has happened, and the Spanish, Arabic and activity content have had no human review. See [docs/HANDOFF.md](docs/HANDOFF.md).
+
 A multilingual mobile app that turns a five-minute caregiver survey into a week of free, age-appropriate learning at home, with plain-language observations and affordable local resources, and never a diagnosis.
 
 ## The product
 
 A trilingual (English, Spanish, Arabic) mobile app, Android first. A parent or caregiver completes a short survey about a child's routines, interests and available resources, and receives:
 
-- a seven-day plan of free, age-appropriate activities
+- a week of free learning activities (2, 3 or 5 days)
 - a short list of things worth noticing, with affordable strategies
 - a directory of free local resources
 
@@ -16,41 +18,21 @@ All content is cached for offline reading.
 
 ## Who it serves
 
-Parents and caregivers of children ages 2 to 12 in low-income, immigrant and single-parent households, Chicago first. Organizations (childcare centers, schools, family-support organizations) can license it for the families they serve. Families never pay.
+Parents and caregivers of children ages 2 to 5 (version 1.0.0; a wider range was the original aim) in low-income, immigrant and single-parent households, Chicago first. Organizations (childcare centers, schools, family-support organizations) can license it for the families they serve. Families never pay.
 
-## Planned stack
+## Stack
 
-- React Native with Expo
-- Node.js and Express
-- MongoDB Atlas with Mongoose
-- Zod for schema validation
-- Claude API for structured generation
-- react-i18next for localization
-- Expo EAS for Android builds
+React Native with Expo, Node.js and Express, MongoDB Atlas with Mongoose, Zod, react-i18next (EN/ES/AR), the Claude API (optional, off by default), Resend for sign-in email, Expo EAS for Android builds.
 
 ## Design constraints
 
 - No medical, diagnostic or screening output of any kind
 - No child-facing accounts or screens; the user is always the adult
-- No advertising, no selling or sharing of data, and nothing collected that the product does not need
-
-## Planned deliverables
-
-- Working Android build and deployed API
-- This repository, with README, architecture diagram and setup guide
-- Safety and Quality Evaluation Report
-
-## Timeline
-
-October 26 to December 11, 2026.
-
-**Status:** Week 1, in progress.
-
----
-
-Built by Ayham Al-Duwairi as a fellow with the Chicago Education Advocacy Cooperative (ChiEAC).
+- No advertising, no selling of data, and nothing collected that the product does not need. Partner organizations see totals only, with anything under 5 hidden
 
 ## Setup
+
+The step-by-step guide is [docs/SETUP.md](docs/SETUP.md). In short:
 
 Requirements: Node 20 or newer, a MongoDB Atlas database (or use the in-memory one the tests start), and for the phone app an Android device or emulator with Expo Go or a development build.
 
@@ -80,39 +62,38 @@ Checks, from the repo root: `npm run typecheck -w api && npm run lint -w api && 
 
 ```mermaid
 flowchart LR
-  subgraph Phone["Android app (Expo)"]
-    UI["Screens (EN / ES / AR)"] --> Store["Stores cached on the phone"]
-    Store --> Queue["Offline write queue"]
-    UI --> Res["Bundled resources and seed library"]
-    Token["Secure store (token)"]
-  end
-  Queue -->|"https + token"| API
-  UI -->|"https + token"| API
-  subgraph Server["API (Express on Render)"]
-    API["Routes: auth, children, plans, me"] --> Gen["Plan service"]
-    Gen --> Prompt["Prompt builder (note in memory only)"]
-    Prompt --> LLM{"LLM_PROVIDER"}
-    LLM -->|mock| Mock["Mock client (seed library)"]
-    LLM -->|claude| Claude["Claude API"]
-    Mock --> Val["Validator, strict schema"]
-    Claude --> Val
-    Val --> Filter["Safety filter, EN / ES / AR"]
-    Filter -->|passes| Out["Plan"]
-    Filter -->|fails twice, error or timeout| FB["Shared fallback plan"]
-    FB --> Out
-    API --> DB[("MongoDB Atlas")]
-  end
-  Shared["packages/shared: schemas, seed activities, resources, safety lists, fallback"] -.-> Phone
-  Shared -.-> Server
+  App["Android app (EN / ES / AR)"] -->|https| API["Express API"]
+  API --> DB[("MongoDB Atlas")]
+  API --> Gen["Plan service: mock or Claude"]
+  Gen --> Check["Validator and word filter"]
+  Check -->|fails| FB["Ready-made plan"]
+  Partner["Partner organization"] -->|totals only| API
+  Shared["packages/shared"] -.-> App
+  Shared -.-> API
 ```
 
-If the server cannot be reached the phone builds the same ready-made plan itself, so a parent always gets a plan.
+Full diagram and data table: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). If the server cannot be reached the phone builds the same ready-made plan itself.
 
 ## Switching the plan generator
 
 `LLM_PROVIDER=mock` (the default) builds plans from the seed library. To use Claude, set `LLM_PROVIDER=claude`, `ANTHROPIC_API_KEY` and `ANTHROPIC_MODEL` in `api/.env` (or on Render) and restart; the start-up log then shows `"llm":"claude"`. Switch back with `LLM_PROVIDER=mock`. Every answer is checked and filtered, and after one retry the parent gets the ready-made plan.
 
-## More documents
+## Documents
 
-[docs/schema.md](docs/schema.md) (plan schema), [docs/DECISIONS.md](docs/DECISIONS.md), [docs/materialKeys.md](docs/materialKeys.md), [docs/RESOURCES_REVIEW.md](docs/RESOURCES_REVIEW.md), [docs/MANUAL_CHECKS.md](docs/MANUAL_CHECKS.md), [docs/BUILD.md](docs/BUILD.md).
+| | |
+|---|---|
+| [HANDOFF.md](docs/HANDOFF.md) | where things stand and what to do next |
+| [SAFETY_REPORT.md](docs/SAFETY_REPORT.md) | what was and was not evaluated |
+| [ACCEPTANCE.md](docs/ACCEPTANCE.md) | done, partial, not done |
+| [COSTS.md](docs/COSTS.md) | estimated AI and hosting costs |
+| [SETUP.md](docs/SETUP.md), [BUILD.md](docs/BUILD.md), [ARCHITECTURE.md](docs/ARCHITECTURE.md) | running and building |
+| [pilot/](docs/pilot/README.md) | pilot materials, draft, not used |
+| [DECISIONS.md](docs/DECISIONS.md), [MANUAL_CHECKS.md](docs/MANUAL_CHECKS.md), [RESOURCES_REVIEW.md](docs/RESOURCES_REVIEW.md), [schema.md](docs/schema.md), [materialKeys.md](docs/materialKeys.md) | reference |
 
+## Timeline
+
+October 26 to December 2026.
+
+---
+
+Built by Ayham Al-Duwairi as a fellow with the Chicago Education Advocacy Cooperative (ChiEAC).
