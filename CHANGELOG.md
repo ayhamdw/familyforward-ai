@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.0 (December 25, 2026)
+
+First complete version of the code and handoff documents. It is not ready for families: no AI model has been run, there was no pilot and no human review, and no Android build or deployment was made for this release.
+
+- Added an optional partner code at signup and an aggregate-counts endpoint per organization with its own key; counts under 5 are hidden.
+- Added a safety evaluation over 30 synthetic profiles and 90 ready-made and mock plans. No blocklisted term appeared; the health-note check missed 5 of 10 concerning notes and the word filter does not catch paraphrases.
+- Accessibility fixes (screen reader labels, contrast of field and checkbox edges, scrolling sheets), a fuller privacy page in English, Spanish and Arabic linked from the consent screen, and more delete-my-data tests.
+- Added cost estimates, architecture, setup, handoff and acceptance documents, and pilot materials in three languages marked draft, not used.
+
 ## Week 1 (Oct 26 to 30, 2026)
 
 By Friday, the repository will be live and an Expo skeleton will be running with English, Spanish and Arabic locales and verified right-to-left (RTL) layout. A deployed API with a health endpoint, connected to MongoDB Atlas, will be up and responding. The Need Statement, survey bank v1, ten seed activities and six low-fidelity screens will be complete.
