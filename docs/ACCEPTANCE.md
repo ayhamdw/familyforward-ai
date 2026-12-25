@@ -1,12 +1,12 @@
 # Acceptance checklist
 
-Version 1.0.0, December 25, 2026.
+Version 1.0.1, December 25, 2026.
 
-## Section 14 of the brief was not available
+## Section 14 of the brief: not done
 
-The close-out asked for the brief's Section 14 checklist. **The brief is not in this repository, on the build machine, or in the Google Drive, Notion or email searched**, so its checklist could not be read. It has not been reconstructed or guessed.
+A line-by-line check against Section 14 was requested for 1.0.1. **It was not done, because the brief did not reach the build.** The request said it was attached, but only the request text arrived. No copy was found in this repository, on the build machine, or in the Google Drive, Notion or email searched. Its lines have not been reconstructed or guessed.
 
-**This is therefore not a Section 14 sign-off.** The items below come from two sources that were available: the planned deliverables, product description and design constraints in the project README, and the v1.0 close-out request. Whoever holds the brief should add each Section 14 item here and mark it.
+**This is therefore not a Section 14 sign-off.** The items below come from the planned deliverables, product description and design constraints in the project README, and from the two close-out requests. Whoever holds the brief should add each Section 14 line here and mark it.
 
 **Done** means built and checked by an automated test or a command run on December 25, 2026. **Partial** means something is missing. **Not done** means it does not exist.
 
@@ -25,9 +25,13 @@ The close-out asked for the brief's Section 14 checklist. **The brief is not in 
 |---|---|---|
 | Survey, then a week of activities for ages 2 to 5 | Done | Ready-made and mock plans. The README also says "2 to 12"; only 2 to 5 is built. |
 | AI-written plans (Claude API) | **Partial** | Client, validator and filter are written and tested with a mock. Never run against Claude: there is no key. |
+| Card for every written note (EN, ES, AR) | Done | Server, offline plan and demo. It does not mean the note was understood. |
+| No 4-5 activities for ages 2-3 | Done | 4-5 year olds can still get 2-3 activities. |
+| Plans without AI not marked as AI; real activity lengths | Done | Plans stored by 1.0.0 keep their old mark. |
+| Comparison patterns in the word filter | **Partial** | Blocks the wordings from the first test; 1 of 9 new sentences. |
 | English, Spanish and Arabic | **Partial** | All text exists in three languages. No native review. |
 | Right-to-left Arabic | **Partial** | Built and unit tested; not checked on a device. |
-| "Worth noticing" notes with affordable strategies | **Partial** | Fixed cards from simple rules. The health-note check missed 5 of 10 test notes. |
+| "Worth noticing" notes with affordable strategies | **Partial** | Fixed cards from simple rules. The word check matches 5 of 10 concerning test notes; every note gets the card. |
 | Directory of free local resources | **Partial** | 30 entries. None checked by a person; 6 could not be loaded. |
 | Offline reading of plans | **Partial** | Tested in code; not checked on a device. |
 
@@ -57,4 +61,6 @@ The close-out asked for the brief's Section 14 checklist. **The brief is not in 
 | Pilot materials in three languages | Done | Draft, not used. |
 | Pilot | **Not done** | No families were involved. |
 | Human review of content | **Not done** | |
-| Version 1.0.0, changelog, tag | Done | |
+| Versions 1.0.0 and 1.0.1, changelog, tags | Done | |
+| Safety evaluation re-run after the fixes | Done | Same profiles, so no longer an independent test. |
+| Acceptance rewritten against Section 14 | **Not done** | Brief not received. |

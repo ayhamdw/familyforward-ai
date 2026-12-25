@@ -1,5 +1,5 @@
 import Anthropic from "@anthropic-ai/sdk";
-import { CLOSING_LINES, buildFallbackPlan, type SurveyInput } from "@familyforward/shared";
+import { buildFallbackPlan, type SurveyInput } from "@familyforward/shared";
 
 export type LlmRequest = {
   system: string;
@@ -9,23 +9,20 @@ export type LlmRequest = {
 };
 
 export interface LlmClient {
+  /** What its plans are: written by an AI model, or picked from the activity library. */
+  readonly source: "ai" | "library";
   /** Returns the model's raw text. Throws on provider errors and timeouts. */
   generate(req: LlmRequest): Promise<string>;
 }
 
 export type MockMode = "valid" | "invalid_json" | "blocked" | "error";
 
-/** Seed content shaped to pass the validator: the seed has no activity for every length, so minutes are set. */
-function mockPlan(survey: SurveyInput) {
-  const plan = buildFallbackPlan(survey);
-  for (const day of plan.days) {
-    day.activity.minutes = survey.minutesPerDay;
-  }
-  return plan;
-}
-
-/** Deterministic client for development and tests. Takes one mode per call; the last one repeats. */
+/**
+ * Deterministic client for development and tests, not an AI: it returns library activities exactly
+ * as written, including their own length. Takes one mode per call; the last one repeats.
+ */
 export class MockLlmClient implements LlmClient {
+  readonly source = "library" as const;
   calls = 0;
   private readonly modes: MockMode[];
 
@@ -42,7 +39,7 @@ export class MockLlmClient implements LlmClient {
       case "invalid_json":
         return '{"language": "en", "days": [';
       case "blocked": {
-        const plan = mockPlan(req.survey);
+        const plan = buildFallbackPlan(req.survey);
         plan.days[0].activity.why = {
           en: "Shows whether your child is behind other children.",
           es: "Muestra si su hijo está atrasado respecto a otros niños.",
@@ -51,7 +48,7 @@ export class MockLlmClient implements LlmClient {
         return JSON.stringify(plan);
       }
       default:
-        return JSON.stringify({ ...mockPlan(req.survey), closing: CLOSING_LINES[req.survey.language] });
+        return JSON.stringify(buildFallbackPlan(req.survey));
     }
   }
 }
@@ -61,6 +58,7 @@ export const CLAUDE_MAX_TOKENS = 4_000;
 
 /** Anthropic Messages API. One non-streaming call, 20 second timeout, no SDK retries. */
 export class ClaudeLlmClient implements LlmClient {
+  readonly source = "ai" as const;
   private readonly client: Anthropic;
 
   constructor(

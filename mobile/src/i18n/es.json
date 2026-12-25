@@ -255,7 +255,7 @@
     "keep4": "Si escribió un código de socio, de qué organización vino",
     "keep5": "Una copia de sus planes en este teléfono, para leerlos sin internet",
     "noteHeading": "La nota opcional",
-    "noteBody": "Su nota se usa una sola vez, para crear ese plan. No la guardamos ni la escribimos en nuestros registros. La app busca algunas palabras sobre salud y entonces sugiere hablar con un maestro o médico. Puede pasar cosas por alto, así que pregúnteles usted si tiene una duda.",
+    "noteBody": "Su nota se usa una sola vez, para crear ese plan. No la guardamos ni la escribimos en nuestros registros. Siempre que escribe una nota, el plan sugiere hablar con el maestro o pediatra de su hijo o hija. Si la app encuentra ciertas palabras sobre salud, no usa la nota. Puede pasar palabras por alto, así que pregúnteles usted si tiene una duda.",
     "aiHeading": "Planes escritos con IA",
     "aiBody": "Si la escritura con inteligencia artificial está activada, sus respuestas, un conteo de cómo fue la semana pasada y su nota se envían a Anthropic, la empresa que crea la IA, para escribir el plan. No se envían su correo, el apodo de su hijo o hija ni su código de socio. Sin ella, los planes salen de nuestra propia lista de actividades.",
     "partnerHeading": "Organizaciones socias",

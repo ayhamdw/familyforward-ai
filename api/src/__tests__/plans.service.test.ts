@@ -2,6 +2,7 @@ import { buildFallbackPlan, CONCERN_RESOURCE_IDS, type PlanOutput, type SurveyIn
 import { MockLlmClient, type LlmClient, type LlmRequest } from "../generation/llmClient";
 import { buildPrompt, retryInstruction } from "../generation/promptBuilder";
 import { generatePlan } from "../generation/plans.service";
+import { aiLike } from "./helpers/aiLike";
 import { SURVEY } from "./helpers/surveys";
 
 const survey: SurveyInput = { ...SURVEY, minutesPerDay: 10, daysPerWeek: 3, materials: ["paper", "kitchen", "toys", "books"] };
@@ -12,7 +13,7 @@ beforeEach(() => (events.length = 0));
 
 describe("generatePlan", () => {
   it("returns a valid model plan with source ai", async () => {
-    const llm = new MockLlmClient("valid");
+    const llm = aiLike("valid");
     const result = await generatePlan(survey, undefined, { llm, onEvent });
     expect(result.source).toBe("ai");
     expect(result.plan.days).toHaveLength(3);
@@ -23,7 +24,7 @@ describe("generatePlan", () => {
   });
 
   it("retries once after invalid output and then succeeds", async () => {
-    const llm = new MockLlmClient(["invalid_json", "valid"]);
+    const llm = aiLike(["invalid_json", "valid"]);
     const result = await generatePlan(survey, undefined, { llm, onEvent });
     expect(result.source).toBe("ai");
     expect(llm.calls).toBe(2);
@@ -32,24 +33,24 @@ describe("generatePlan", () => {
 
   it("retries once after blocked text, names the offending term to the model, and logs only ids", async () => {
     const requests: LlmRequest[] = [];
-    const inner = new MockLlmClient(["blocked", "valid"]);
-    const llm: LlmClient = { generate: (req) => (requests.push(req), inner.generate(req)) };
+    const inner = aiLike(["blocked", "valid"]);
+    const llm: LlmClient = { source: "ai", generate: (req) => (requests.push(req), inner.generate(req)) };
     const result = await generatePlan(survey, undefined, { llm, onEvent });
     expect(result.source).toBe("ai");
     expect(requests).toHaveLength(2);
     expect(requests[0].user).not.toMatch(/not allowed/);
-    expect(requests[1].user).toMatch(/not allowed: "behind other children"/);
+    expect(requests[1].user).toMatch(/not allowed: "behind other children", "saying a child is behind others"/);
     // The log event carries the term id, list version and field path: no text, no list term.
     expect(events).toHaveLength(1);
     expect(events[0].step).toBe("filter");
-    expect(events[0].hits).toEqual([
-      { termId: "en.behind_other_children", listVersion: expect.any(String), fieldPath: "days[0].activity.why" },
-    ]);
+    expect(events[0].hits).toEqual(
+      ["en.behind_other_children", "en.pattern_behind_others"].map((termId) => ({ termId, listVersion: expect.any(String), fieldPath: "days[0].activity.why" })),
+    );
     expect(JSON.stringify(events)).not.toMatch(/behind other children"|Shows whether/);
   });
 
   it("falls back after two invalid answers, with only two calls", async () => {
-    const llm = new MockLlmClient("invalid_json");
+    const llm = aiLike("invalid_json");
     const result = await generatePlan(survey, undefined, { llm, onEvent });
     expect(result.source).toBe("fallback");
     expect(result.plan).toEqual(buildFallbackPlan(survey, { homeLanguages: undefined }));
@@ -57,7 +58,7 @@ describe("generatePlan", () => {
   });
 
   it("falls back after two blocked answers and never returns the blocked text", async () => {
-    const llm = new MockLlmClient("blocked");
+    const llm = aiLike("blocked");
     const result = await generatePlan(survey, undefined, { llm, onEvent });
     expect(result.source).toBe("fallback");
     expect(JSON.stringify(result.plan)).not.toMatch(/behind/i);
@@ -73,12 +74,13 @@ describe("generatePlan", () => {
   });
 
   it("falls back when the provider times out", async () => {
-    const llm: LlmClient = { generate: () => Promise.reject(Object.assign(new Error("timeout"), { name: "APIConnectionTimeoutError" })) };
+    const llm: LlmClient = { source: "ai", generate: () => Promise.reject(Object.assign(new Error("timeout"), { name: "APIConnectionTimeoutError" })) };
     expect((await generatePlan(survey, undefined, { llm })).source).toBe("fallback");
   });
 
   it("rejects model output with extra fields (strict schema)", async () => {
     const llm: LlmClient = {
+      source: "ai",
       async generate(req: LlmRequest) {
         const plan = buildFallbackPlan(req.survey) as PlanOutput & { riskLevel?: string };
         plan.riskLevel = "low";
@@ -93,6 +95,7 @@ describe("generatePlan", () => {
 
   it("rejects an unknown resource id and a blocked word in checkIn or worthNoticing", async () => {
     const make = (mutate: (p: PlanOutput) => void): LlmClient => ({
+      source: "ai",
       async generate(req: LlmRequest) {
         const plan = buildFallbackPlan(req.survey);
         for (const d of plan.days) d.activity.minutes = req.survey.minutesPerDay;
@@ -118,6 +121,7 @@ describe("generatePlan", () => {
 
   it("does not accept model output that breaks the family's materials", async () => {
     const llm: LlmClient = {
+      source: "ai",
       async generate(req: LlmRequest) {
         const plan = buildFallbackPlan(req.survey);
         plan.days[0].activity.materials = ["phone"];
@@ -132,8 +136,8 @@ describe("generatePlan", () => {
 
   it("uses the concern card, not the note, when the note mentions health", async () => {
     const prompts: string[] = [];
-    const inner = new MockLlmClient("valid");
-    const llm: LlmClient = { generate: (req) => (prompts.push(req.user), inner.generate(req)) };
+    const inner = aiLike("valid");
+    const llm: LlmClient = { source: "ai", generate: (req) => (prompts.push(req.user), inner.generate(req)) };
     const result = await generatePlan({ ...survey, ageBand: "2-3" }, "she has a speech delay, qwerty-note", { llm, onEvent });
     expect(result.concern).toBe(true);
     expect(result.noteIgnored).toBe(false);
@@ -148,7 +152,7 @@ describe("generatePlan", () => {
   });
 
   it("uses the 4-5 resources and the teacher for older children, in the plan language", async () => {
-    const result = await generatePlan({ ...survey, ageBand: "4-5", language: "es" }, "autismo", { llm: new MockLlmClient("valid") });
+    const result = await generatePlan({ ...survey, ageBand: "4-5", language: "es" }, "autismo", { llm: aiLike("valid") });
     const card = result.plan.worthNoticing[0];
     expect(card.mentionTo).toBe("teacher");
     expect(card.resourceIds).toEqual(["cps-child-find", "211-metro-chicago", "chicago-public-library"]);
@@ -156,7 +160,7 @@ describe("generatePlan", () => {
   });
 
   it("flags noteIgnored only when a clean note was given and a fallback plan came back", async () => {
-    const ok = await generatePlan(survey, "loves trucks", { llm: new MockLlmClient("valid") });
+    const ok = await generatePlan(survey, "loves trucks", { llm: aiLike("valid") });
     expect(ok.noteIgnored).toBe(false);
     const fb = await generatePlan(survey, "loves trucks", { llm: new MockLlmClient("error") });
     expect(fb.source).toBe("fallback");

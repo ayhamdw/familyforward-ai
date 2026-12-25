@@ -1,6 +1,7 @@
 import type { Language } from "../index";
 import type { AgeBand, FocusArea, HomeLanguage } from "./survey";
 import type { WorthNoticing } from "../schemas";
+import { CONCERN_RESOURCE_IDS } from "./resources";
 
 /**
  * Fixed plan texts, written natively in each language (not translated from English), at a
@@ -170,6 +171,22 @@ export function concernCard(language: Language, ageBand: AgeBand, resourceIds: s
     mentionTo: ageBand === "2-3" ? "pediatrician" : "teacher",
     resourceIds,
   };
+}
+
+/**
+ * Puts the fixed "talk to your teacher or pediatrician" card on a plan made from a parent's note.
+ * Every written note gets it: the word check misses many worries, so showing it cannot depend on
+ * that check. When the check does match, it is the only card (`only`).
+ */
+export function withNoteCard(
+  cards: readonly WorthNoticing[],
+  language: Language,
+  ageBand: AgeBand,
+  only = false,
+): WorthNoticing[] {
+  const card = concernCard(language, ageBand, [...CONCERN_RESOURCE_IDS[ageBand]]);
+  const others = only ? [] : cards.filter((c) => c.observation !== card.observation);
+  return [card, ...others].slice(0, 3);
 }
 
 /** Every fixed string above, for the safety-filter test. */

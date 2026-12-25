@@ -1,13 +1,12 @@
 import {
-  CONCERN_RESOURCE_IDS,
   buildFallbackPlan,
-  concernCard,
   publicHit,
   type FallbackOptions,
   type PlanOutput,
   type PlanSource,
   type PublicHit,
   type SurveyInput,
+  withNoteCard,
 } from "@familyforward/shared";
 import type { PlanFeedback } from "./feedback";
 import type { LlmClient } from "./llmClient";
@@ -18,9 +17,9 @@ import { validatePlan } from "./validator";
 export type GenerationResult = {
   plan: PlanOutput;
   source: PlanSource;
-  /** The note mentioned health or development: it was not used and the plan carries the fixed concern card. */
+  /** The note mentioned health or development: it was not used and the concern card is the only card. */
   concern: boolean;
-  /** A note was given but not used for another reason (a fallback plan was returned). */
+  /** A note was given but not used for another reason (no AI wrote the plan). */
   noteIgnored: boolean;
 };
 
@@ -54,14 +53,12 @@ export async function generatePlan(
   deps: GenerationDeps,
 ): Promise<GenerationResult> {
   const prompt = buildPrompt(survey, note, { homeLanguages: deps.homeLanguages, feedback: deps.feedback });
-  const withConcern = (plan: PlanOutput): PlanOutput =>
-    prompt.concern
-      ? {
-          ...plan,
-          worthNoticing: [concernCard(plan.language, survey.ageBand, [...CONCERN_RESOURCE_IDS[survey.ageBand]])],
-        }
-      : plan;
   const hasNote = (note ?? "").trim() !== "";
+  // Any note gets the card, whether or not a word in it matched.
+  const withCard = (plan: PlanOutput): PlanOutput =>
+    hasNote
+      ? { ...plan, worthNoticing: withNoteCard(plan.worthNoticing, plan.language, survey.ageBand, prompt.concern) }
+      : plan;
 
   let retryText = "";
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
@@ -72,7 +69,7 @@ export async function generatePlan(
       deps.onEvent?.({ step: "provider", reason: "provider_error", attempt });
       break;
     }
-    const validated = validatePlan(raw, survey);
+    const validated = validatePlan(raw, survey, { anyLength: deps.llm.source === "library" });
     if (!validated.ok) {
       deps.onEvent?.({ step: "validator", reason: validated.reason, attempt });
       continue;
@@ -83,12 +80,17 @@ export async function generatePlan(
       retryText = retryInstruction(filtered.hits.map((h) => h.term));
       continue;
     }
-    return { plan: withConcern(validated.plan), source: "ai", concern: prompt.concern, noteIgnored: false };
+    return {
+      plan: withCard(validated.plan),
+      source: deps.llm.source,
+      concern: prompt.concern,
+      noteIgnored: deps.llm.source === "library" && hasNote && !prompt.concern,
+    };
   }
 
   const fallback = buildFallbackPlan(survey, { ...deps.fallbackOptions, homeLanguages: deps.homeLanguages });
   return {
-    plan: withConcern(fallback),
+    plan: withCard(fallback),
     source: "fallback",
     concern: prompt.concern,
     noteIgnored: hasNote && !prompt.concern,

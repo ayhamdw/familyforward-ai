@@ -63,7 +63,7 @@ function compareRank(a: number[], b: number[]): number {
 
 /**
  * Picks seed activities for a survey, one per day. Only activities whose materials the family has
- * are used. Chosen focus areas take turns (loved ones first), and each day takes the best fit by
+ * are used, and ages 2-3 only get 2-3 activities (another focus or length is preferred instead). Chosen focus areas take turns (loved ones first), and each day takes the best fit by
  * `fallbackRank`. An activity is not used twice unless the family's pool is smaller than the week.
  * Deterministic.
  */
@@ -76,6 +76,8 @@ export function selectFallbackActivities(
   const avoid = new Set(options.avoidActivityIds ?? []);
   const preferred = options.preferredFocuses ?? [];
   const fits = activities
+    // Hard rule: a 2-3 year old is never given a 4-5 activity, whatever else has to give.
+    .filter((a) => survey.ageBand !== "2-3" || a.ageBand === "2-3")
     .filter((a) => a.materialKeys.every((m) => have.has(m)))
     .sort((x, y) => x.id.localeCompare(y.id));
   // Skip activities that did not work, unless that would leave too few to fill the week.

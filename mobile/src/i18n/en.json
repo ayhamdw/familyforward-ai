@@ -252,7 +252,7 @@
     "keep4": "If you typed a partner code, which organization you came from",
     "keep5": "A copy of your plans on this phone, so you can read them without internet",
     "noteHeading": "The optional note",
-    "noteBody": "Your note is used once, to make that plan. We do not save it or write it in our logs. The app looks for some health words and then shows a suggestion to talk with a teacher or doctor. It can miss things, so please ask them yourself if you have a question.",
+    "noteBody": "Your note is used once, to make that plan. We do not save it or write it in our logs. Whenever you write a note, the plan suggests talking with your child's teacher or pediatrician. If the app finds certain health words, it does not use the note. It can miss words, so please ask them yourself if you have a question.",
     "aiHeading": "AI plan writing",
     "aiBody": "If AI plan writing is turned on, your survey choices, counts of how last week went and your note are sent to Anthropic, the company that makes the AI, to write the plan. Your email, your child's nickname and your partner code are not sent. Without it, plans come from our own activity list.",
     "partnerHeading": "Partner organizations",

@@ -17,7 +17,7 @@ Hola. [Organización] está probando una aplicación gratuita para teléfono lla
 
 - Los planes son ideas generales de aprendizaje, no consejos sobre el desarrollo de su hijo o hija. La aplicación no examina ni evalúa a su hijo o hija.
 - En esta prueba las actividades salen de una lista ya preparada. No las escribe ninguna inteligencia artificial.
-- Puede que la aplicación no note cuando algo que usted escribe debería comentarse con un profesional. Si tiene una pregunta sobre su hijo o hija, pregunte a su maestro o pediatra.
+- Siempre que escribe una nota, el plan sugiere hablar con un maestro o pediatra. La aplicación no entiende su nota ni juzga qué tan importante es. Si tiene una pregunta sobre su hijo o hija, pregunte a su maestro o pediatra.
 - Por favor no escriba nombres ni detalles de salud en la nota.
 - La aplicación guarda su correo, un apodo y el grupo de edad de su hijo o hija, sus respuestas y sus planes. [Organización] solo ve totales, nunca sus respuestas.
 - Puede dejar de participar cuando quiera. Para borrar sus datos: Ajustes y luego Borrar mis datos.

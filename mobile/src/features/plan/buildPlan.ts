@@ -1,13 +1,13 @@
 import {
-  CONCERN_RESOURCE_IDS,
   buildFallbackPlan,
-  concernCard,
   hasHealthWords,
+  scanText,
   type ChildDto,
   type FallbackOptions,
   type Language,
   type PlanDto,
   type SurveyInput,
+  withNoteCard,
 } from "@familyforward/shared";
 import type { SurveyAnswers } from "@/storage/surveyStore";
 
@@ -46,7 +46,7 @@ export function toSurveyInput(child: Pick<ChildDto, "ageBand">, answers: SurveyA
 
 /**
  * A ready-made plan built on the phone when the server cannot be reached. It uses the same shared
- * fallback as the API, including the same fixed card when the note mentions health or development.
+ * fallback as the API, including the same fixed card for any written note.
  * The note is only checked here and never kept.
  */
 export function buildLocalPlan(
@@ -58,9 +58,9 @@ export function buildLocalPlan(
   const now = options.now ?? new Date();
   const survey = toSurveyInput(child, answers, language);
   const output = buildFallbackPlan(survey, { ...options.fallback, homeLanguages: child.homeLanguages });
-  const worthNoticing = hasHealthWords(options.note ?? "")
-    ? [concernCard(language, child.ageBand, [...CONCERN_RESOURCE_IDS[child.ageBand]])]
-    : output.worthNoticing;
+  const note = (options.note ?? "").trim();
+  const flagged = note !== "" && (hasHealthWords(note) || scanText(note, "note").length > 0);
+  const worthNoticing = note === "" ? output.worthNoticing : withNoteCard(output.worthNoticing, language, child.ageBand, flagged);
   return {
     id: `local-${now.getTime().toString(36)}`,
     childId: child.id,

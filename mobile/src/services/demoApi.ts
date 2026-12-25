@@ -3,6 +3,7 @@ import {
   type ChildDto,
   type ChildInput,
   type PlanDto,
+  withNoteCard,
 } from "@familyforward/shared";
 import { mondayOf, toSurveyInput } from "@/features/plan/buildPlan";
 import type { Api } from "./api";
@@ -29,12 +30,12 @@ export function createDemoApi(): Api {
       language: request.language,
       summary: out.summary,
       days: out.days.map((d) => ({ ...d, done: false, reaction: null })),
-      worthNoticing: out.worthNoticing,
+      worthNoticing: (request.note ?? "").trim() ? withNoteCard(out.worthNoticing, request.language, child.ageBand) : out.worthNoticing,
       resourceIds: out.resourceIds,
       checkIn: out.checkIn,
       checkInAnswers: [],
       closing: out.closing,
-      source: "ai",
+      source: "library",
       createdAt: new Date().toISOString(),
     };
   };

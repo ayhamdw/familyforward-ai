@@ -43,6 +43,7 @@ Tick each one on a real Android phone unless it says otherwise. Note the phone m
 - [ ] A sign-out leaves nothing of the plans on the phone (reopen the app: it asks you to sign in).
 - [ ] **Delete my data**: tap it, confirm, then open MongoDB Atlas and check that the parent, children, surveys, plans and auth codes for that email are all gone from `familyforward_dev` (or the database you used). Check the same with the phone in airplane mode: the app must say it could not delete and must not clear anything.
 - [ ] Type a note that mentions a health word (for example "speech delay") when making a plan: the plan shows one card that points to the teacher or pediatrician, and the note appears nowhere in Atlas or the API logs.
+- [ ] Type an ordinary note (for example "we like songs"): the teacher or pediatrician card still appears, first, in all three languages.
 
 ## Resources (before they go to Benjamin)
 - [ ] Work through `docs/RESOURCES_REVIEW.md` row by row. Fix anything marked unverified.

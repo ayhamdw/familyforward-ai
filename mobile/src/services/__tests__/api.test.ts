@@ -114,3 +114,14 @@ describe("partner code", () => {
     expect(await createRealApi(bad.http as never).verifyCode("a@b.co", "123456", "NOPE2345")).toEqual({ status: "badPartnerCode" });
   });
 });
+
+describe("demo api", () => {
+  it("does not call its plans AI, and shows the card for any note", async () => {
+    const api = createDemoApi();
+    const [child] = await api.listChildren();
+    const childId = child?.id ?? (await api.createChild({ nickname: "Demo", ageBand: "2-3", homeLanguages: ["en"] })).id;
+    const plan = await api.createPlan({ childId, answers: ANSWERS, language: "en", note: "loves trucks" });
+    expect(plan.source).toBe("library");
+    expect(plan.worthNoticing[0].mentionTo).toBe("pediatrician");
+  });
+});

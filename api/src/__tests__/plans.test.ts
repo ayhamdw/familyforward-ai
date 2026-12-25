@@ -4,6 +4,7 @@ import { createApp } from "../app";
 import { MockLlmClient, type MockMode } from "../generation/llmClient";
 import { Child, Parent, Plan, Survey } from "../models";
 import type { AuthLimits } from "../routes/auth";
+import { aiLike } from "./helpers/aiLike";
 import { ANSWERS, auth, createChild } from "./helpers/children";
 import { signIn } from "./helpers/signIn";
 import { FakeMailer, testAppConfig } from "./helpers/testApp";
@@ -13,7 +14,7 @@ const BIG: AuthLimits = { windowMs: 60_000, requestCodePerIp: 1000, requestCodeP
 
 function setup(modes: MockMode | MockMode[] = "valid", planDailyLimit = 5) {
   const mailer = new FakeMailer();
-  const llm = new MockLlmClient(modes);
+  const llm = aiLike(modes);
   const app = createApp(testAppConfig({ mailer, llm, planDailyLimit, authLimits: BIG }));
   return { app, mailer, llm };
 }
@@ -71,7 +72,7 @@ describe("POST /plans", () => {
   it("gives the model the child's age band and home languages, never the nickname", async () => {
     const prompts: string[] = [];
     const mailer = new FakeMailer();
-    const inner = new MockLlmClient("valid");
+    const inner = aiLike("valid");
     const llm = { calls: 0, generate: (r: Parameters<MockLlmClient["generate"]>[0]) => (prompts.push(r.user), inner.generate(r)) };
     const app = createApp(testAppConfig({ mailer, llm: llm as unknown as MockLlmClient, authLimits: BIG }));
     const token = await signIn(app, mailer, "a@example.com");
@@ -194,8 +195,8 @@ describe("feedback and previousPlanId", () => {
   it("builds the prompt feedback from counts only", async () => {
     const prompts: string[] = [];
     const mailer = new FakeMailer();
-    const inner = new MockLlmClient("valid");
-    const llm = { generate: (r: Parameters<MockLlmClient["generate"]>[0]) => (prompts.push(r.user), inner.generate(r)) };
+    const inner = aiLike("valid");
+    const llm = { source: inner.source, generate: (r: Parameters<MockLlmClient["generate"]>[0]) => (prompts.push(r.user), inner.generate(r)) };
     const app = createApp(testAppConfig({ mailer, llm: llm as unknown as MockLlmClient, authLimits: BIG }));
     const token = await signIn(app, mailer, "a@example.com");
     const childId = await createChild(app, token);

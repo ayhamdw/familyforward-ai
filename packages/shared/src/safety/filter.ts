@@ -44,6 +44,13 @@ function compile(file: BlocklistFile): Rule[] {
         : new RegExp(`(?<![\\p{L}\\p{N}])${body}(?:s|es)?(?![\\p{L}\\p{N}])`, "gu");
     rules.push({ termId: `${file.lang}.${slug(term)}`, term, pattern, caseSensitive: false });
   }
+  for (const { id, source, describes } of file.patterns ?? []) {
+    const pattern =
+      file.lang === "ar"
+        ? new RegExp(`(?<![${ARABIC_LETTER}])(?:و|ف)?(?:${source})(?![${ARABIC_LETTER}])`, "gu")
+        : new RegExp(`(?<![\\p{L}\\p{N}])(?:${source})(?![\\p{L}\\p{N}])`, "gu");
+    rules.push({ termId: `${file.lang}.pattern_${id}`, term: describes, pattern, caseSensitive: false });
+  }
   for (const token of file.uppercaseOnly) {
     // Matched on the original text, so "add" and "odd" never hit but "ADD" does.
     const pattern = new RegExp(`(?<![\\p{L}\\p{N}])${escapeRegex(token)}(?![\\p{L}\\p{N}])`, "gu");

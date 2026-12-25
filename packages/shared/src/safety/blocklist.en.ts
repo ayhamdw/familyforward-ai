@@ -17,4 +17,26 @@ export const blocklistEn: BlocklistFile = {
     "slow learner", "below average", "above average",
   ],
   uppercaseOnly: ["ADD", "ODD", "OCD"],
+  patterns: [
+    {
+      id: "behind_others",
+      source: "behind (?:the )?(?:other|most) (?:kids|children)|behind (?:his|her|their) (?:peers|classmates|age)",
+      describes: "saying a child is behind others",
+    },
+    {
+      id: "children_this_age",
+      source: "(?:kids|children|toddlers|preschoolers) (?:(?:of|at) )?(?:this|that|his|her|their|your childs|the same) age",
+      describes: "what children of this age do",
+    },
+    {
+      id: "compared_with_others",
+      source: "(?:compared (?:to|with)|than|unlike) (?:the )?(?:other|most) (?:kids|children)",
+      describes: "comparisons with other children",
+    },
+    {
+      id: "should_by_now",
+      source: "should [^.!?]{0,60}?(?:by now|by (?:this|that) age|by age \\d+)|by (?:now|this age|that age)[^.!?]{0,40}? should",
+      describes: "what a child should be doing by now",
+    },
+  ],
 };

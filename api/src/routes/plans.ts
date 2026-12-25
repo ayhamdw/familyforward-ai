@@ -6,6 +6,9 @@ import {
   PlanRequestSchema,
   type FocusArea,
   type SurveyInput,
+  withNoteCard,
+  type Language,
+  type WorthNoticing,
 } from "@familyforward/shared";
 import { ApiError } from "../lib/apiError";
 import { objectId } from "../lib/ids";
@@ -89,6 +92,14 @@ export function plansRouter(config: PlansConfig): Router {
       const weekStart = mondayUtc(new Date());
       const existing = await Plan.find({ parentId, childId: child._id, weekStart, replacedAt: null });
       if (existing.length > 0 && !regenerate) {
+        // No new plan is made, but a parent who wrote a note still gets the card, on the plan they have.
+        if ((note ?? "").trim() !== "") {
+          for (const old of existing) {
+            const cards = old.toObject().worthNoticing as WorthNoticing[];
+            old.set("worthNoticing", withNoteCard(cards, old.language as Language, child.ageBand));
+            await old.save();
+          }
+        }
         throw new ApiError(409, "plan_exists", "This week's plan already exists. Ask for a new one to replace it.");
       }
 

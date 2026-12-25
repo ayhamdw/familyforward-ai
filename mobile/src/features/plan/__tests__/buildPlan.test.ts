@@ -57,8 +57,13 @@ describe("buildLocalPlan", () => {
     expect(older.worthNoticing[0].resourceIds).toEqual([...CONCERN_RESOURCE_IDS["4-5"]]);
   });
 
-  it("leaves the cards alone for an ordinary note", () => {
-    const plan = buildLocalPlan(CHILD, ANSWERS, "en", { now, note: "loves trucks" });
-    expect(plan.worthNoticing.every((c) => c.mentionTo === "none")).toBe(true);
+  it("puts the card first for any other note too, and adds none without a note", () => {
+    for (const language of ["en", "es", "ar"] as const) {
+      const plan = buildLocalPlan(CHILD, ANSWERS, language, { now, note: "loves trucks" });
+      expect(plan.worthNoticing[0]).toMatchObject({ mentionTo: "pediatrician", resourceIds: [...CONCERN_RESOURCE_IDS["2-3"]] });
+      expect(plan.worthNoticing.length).toBeLessThanOrEqual(3);
+    }
+    const none = buildLocalPlan(CHILD, ANSWERS, "en", { now, note: "  " });
+    expect(none.worthNoticing.every((c) => c.mentionTo === "none")).toBe(true);
   });
 });

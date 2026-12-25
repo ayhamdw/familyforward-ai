@@ -38,7 +38,12 @@ function stripFence(raw: string): string {
 }
 
 /** Strict: extra fields, unknown resource ids, wrong counts and wrong shapes are all rejected. */
-export function validatePlan(raw: string, survey: SurveyInput): ValidationResult {
+export function validatePlan(
+  raw: string,
+  survey: SurveyInput,
+  /** Library activities keep their own length, which may differ from the one chosen. */
+  options: { anyLength?: boolean } = {},
+): ValidationResult {
   let data: unknown;
   try {
     data = JSON.parse(stripFence(raw));
@@ -60,7 +65,7 @@ export function validatePlan(raw: string, survey: SurveyInput): ValidationResult
   if (plan.days.length !== survey.daysPerWeek || new Set(dayNumbers).size !== dayNumbers.length) {
     return { ok: false, reason: "days_mismatch" };
   }
-  if (plan.days.some((d) => d.activity.minutes !== survey.minutesPerDay)) {
+  if (!options.anyLength && plan.days.some((d) => d.activity.minutes !== survey.minutesPerDay)) {
     return { ok: false, reason: "minutes_mismatch" };
   }
   const have = new Set<string>(survey.materials);

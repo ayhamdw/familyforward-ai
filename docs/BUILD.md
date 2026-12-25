@@ -30,7 +30,7 @@ eas build --profile development --platform android # a development client, for t
 ## What is set
 
 - Android package: `org.chieac.familyforward`
-- Version: `1.0.0` (version code 5). Raise `expo.version` and `expo.android.versionCode` in `app.json` for each release.
+- Version: `1.0.1` (version code 6). Raise `expo.version` and `expo.android.versionCode` in `app.json` for each release.
 - `EXPO_PUBLIC_API_URL` per profile is in `eas.json`. For local work, copy `mobile/.env.example` to `mobile/.env` and set it there (that file is not committed).
 
 ## Local API on a phone

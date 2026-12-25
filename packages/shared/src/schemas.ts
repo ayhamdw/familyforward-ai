@@ -121,7 +121,8 @@ export const WorthNoticingSchema = z
   .strict();
 export type WorthNoticing = z.infer<typeof WorthNoticingSchema>;
 
-export const PLAN_SOURCES = ["ai", "fallback"] as const;
+/** "library" plans come from the activity library with no AI; "fallback" means a generator failed. */
+export const PLAN_SOURCES = ["ai", "library", "fallback"] as const;
 export const PlanSourceSchema = z.enum(PLAN_SOURCES);
 export type PlanSource = z.infer<typeof PlanSourceSchema>;
 

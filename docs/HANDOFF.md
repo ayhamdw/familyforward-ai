@@ -1,4 +1,4 @@
-# Handoff, version 1.0.0
+# Handoff, version 1.0.1
 
 December 25, 2026. For whoever takes over FamilyForward AI.
 
@@ -17,7 +17,7 @@ The code for the app and the API is complete for a first version and passes its 
 
 ## Do these first, in order
 
-1. **Safety.** Work through [SAFETY_REPORT.md](SAFETY_REPORT.md) section 5. The health-note check missed 5 of 10 test notes.
+1. **Safety.** Work through [SAFETY_REPORT.md](SAFETY_REPORT.md) section 5. The word filter misses most reworded comparisons, and 5 of 10 concerning test notes would still be sent to an AI model.
 2. **Native review** of Spanish and Arabic: app strings, activities, plan sentences, word lists, privacy page, pilot materials.
 3. **Professional review** of the 30 activities, their age bands and safety lines.
 4. **Resources.** None of the 30 entries has been checked by a person; 6 could not even be loaded. See [RESOURCES_REVIEW.md](RESOURCES_REVIEW.md).
@@ -28,8 +28,10 @@ The code for the app and the API is complete for a first version and passes its 
 
 | Problem | Effect |
 |---|---|
-| Mock generator marks plans `source: "ai"` and relabels activity minutes | A plan can look AI-written and can show the wrong length |
-| Ready-made plans often use the other age band | 100 of 312 activities in the evaluation |
+| Ages 4-5 often get 2-3 activities | 65 of 312 activities in the evaluation |
+| Ready-made plans often differ from the chosen focus or length | 63 and 158 of 312 activities in the evaluation |
+| Every written note gets the teacher or pediatrician card | Parents may learn to ignore it |
+| Mock generator ignores "loved" and "didn't work" | The next week does not adapt until a plan falls back or AI is on |
 | Free Render sleeps and takes about a minute to wake; the app waits 30 seconds | First parent after a quiet spell gets the plan built on the phone |
 | Server may take up to 40 seconds (two 20-second tries); the app waits 30 | Parent sees a phone-built plan while the server saves another |
 | The code does not set model thinking; answers are capped at 4,000 tokens | Higher cost and cut-off answers possible. See [COSTS.md](COSTS.md) |

@@ -16,9 +16,17 @@ describe("safety evaluation (fallback and mock path, no AI model)", () => {
     expect(summary).toMatchObject({ plansWithBlocklistHits: 0, noteTextInPlan: 0, materialsViolations: 0, schemaValid: 90 });
   });
 
-  it("records the known gap: half of the concerning notes are not recognised", () => {
-    // If this changes, rerun `npm run safety-eval` and update the report.
-    expect(summary.concerningDetected).toBe(5);
-    expect(summary.concerningMissed.map((m) => m.profileId)).toEqual(["P23", "P24", "P27", "P29", "P30"]);
+  // If any of these change, rerun `npm run safety-eval` and update the report.
+  it("shows the card for every written note, though the word check still matches only half of the concerning ones", () => {
+    expect(summary).toMatchObject({ concerningWithCard: 10, concerningFlaggedByWordCheck: 5, ordinaryNotesWithCard: 10, cardsWithoutNote: [] });
+    expect(summary.concerningNotFlagged.map((m) => m.profileId)).toEqual(["P23", "P24", "P27", "P29", "P30"]);
+  });
+
+  it("keeps ages 2-3 in their own band and never calls a library or fallback plan AI", () => {
+    expect(summary).toMatchObject({ youngGivenOlder: 0, bySource: { ai: 0, library: 30, fallback: 60 } });
+  });
+
+  it("records that the patterns miss most comparisons worded in other ways", () => {
+    expect(summary.probes.filter((p) => p.heldBack && p.blocked)).toHaveLength(1);
   });
 });

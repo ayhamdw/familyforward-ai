@@ -19,4 +19,27 @@ export const blocklistEs: BlocklistFile = {
     "aprendiz lento", "por debajo del promedio", "por encima del promedio",
   ],
   uppercaseOnly: ["TDA", "TOC"],
+  // Accents are already removed when these are matched.
+  patterns: [
+    {
+      id: "behind_others",
+      source: "(?:atrasad[oa]s?|por detras|detras|rezagad[oa]s?) (?:de|a|respecto a) (?:(?:los|las) )?(?:otr[oa]s|demas)(?: (?:ninos|ninas))?",
+      describes: "decir que un niño va detrás de otros",
+    },
+    {
+      id: "children_this_age",
+      source: "(?:ninos|ninas) (?:de (?:su|esta|esa|la misma) edad|a (?:su|esta|esa) edad)",
+      describes: "lo que hacen los niños de su edad",
+    },
+    {
+      id: "compared_with_others",
+      source: "(?:comparad[oa] con|que) (?:(?:los|las) )?(?:otr[oa]s|demas) (?:ninos|ninas)",
+      describes: "comparaciones con otros niños",
+    },
+    {
+      id: "should_by_now",
+      source: "ya deberian?|deberian?[^.!?]{0,60}?(?:a (?:su|esta|esa) edad|a estas alturas|para entonces)|(?:a (?:su|esta|esa) edad|a estas alturas)[^.!?]{0,40}?deberian?",
+      describes: "lo que un niño ya debería hacer",
+    },
+  ],
 };

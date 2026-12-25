@@ -49,3 +49,12 @@ One line each: the decision and why. Newest at the bottom.
 44. **Brief Section 14 not found.** The brief was not in the repository, on the machine, or in Drive, Notion or email. `docs/ACCEPTANCE.md` says so and assesses a list taken from the README and the close-out request, without claiming to be Section 14.
 45. **Package patch updates not applied.** `expo-doctor` asks for 10 patch updates. They cannot be tested on a device in this run, so they are left for the next build.
 46. **README age range.** The README promised ages 2 to 12; only 2 to 5 exists, and the README now says so.
+
+47. **Every written note gets the card (1.0.1).** The existing fixed text is used for all notes, so safety does not depend on matching a word. It reads a little oddly after an ordinary note; new wording would need review in three languages. A matched note still replaces the other cards and is not used (7). This replaces the rule in 7 and 8 that only matched notes get the card.
+48. **A note sent when the week's plan exists** adds the card to that plan before answering `409 plan_exists`, so the note is not silently dropped.
+49. **New source value `library`.** The mock and demo generators use it. `fallback` stays for "a generator failed", because the app shows a retry message for it. `ai` is only for a real model. Plans already stored as `ai` are not migrated; there are no real users.
+50. **Mock lengths are not checked.** The length rule still applies to model answers, not to library plans, which show each activity's real length.
+51. **Age rule is one-way.** Ages 2-3 never get 4-5 activities, as requested. Ages 4-5 may still get 2-3 activities when the focus has few older ones.
+52. **Comparison patterns.** Narrow patterns for "behind other kids", "children this age", "should ... by now", "compared with others" and Spanish and Arabic forms. Kept narrow to avoid rejecting ordinary sentences; they miss most rewordings, and the report says so.
+53. **The evaluation is no longer independent.** The fixes were made after seeing its first results. Nine sentences written after the patterns are reported as they came out and were not used to tune anything.
+54. **Section 14 still not received.** "Attached brief" did not arrive with the 1.0.1 request. `docs/ACCEPTANCE.md` marks that item Not done instead of inventing its lines.

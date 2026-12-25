@@ -17,7 +17,7 @@ Hello. [Organization] is trying a free phone app called FamilyForward AI. It giv
 
 - The plans are general learning ideas, not advice about your child's development. The app does not test or evaluate your child.
 - In this pilot the activities come from a ready-made list. No AI writes them.
-- The app may not notice when something you write should be raised with a professional. If you have a question about your child, ask their teacher or pediatrician.
+- Whenever you write a note, the plan suggests talking with a teacher or pediatrician. The app does not understand your note or judge how important it is. If you have a question about your child, ask their teacher or pediatrician.
 - Please do not write names or health details in the note.
 - The app stores your email, a nickname and age group for your child, your answers and your plans. [Organization] sees only totals, never your answers.
 - You can stop at any time. To erase your data: Settings, then Delete my data.

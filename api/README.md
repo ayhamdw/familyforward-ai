@@ -128,7 +128,9 @@ Survey body: `language` (`en|es|ar`), `focusAreas` (1-2), `interests`, `material
 
 A child is only a nickname (1 to 20 characters), an age band and home languages. The nickname is never sent to the model and never logged.
 
-The `note` is used only to build the prompt, in memory. It is not saved or logged. If it mentions health or development it is not used at all, and the plan gets one fixed card (`worthNoticing`) that points to the teacher or pediatrician and to free resources; `noteIgnored` is then `false`. `noteIgnored` is `true` only when a clean note was given but a ready-made (fallback) plan was returned, which never uses notes.
+The `note` is used only to build the prompt, in memory. It is not saved or logged. Whenever a note is written, the plan shows a fixed card (`worthNoticing`) that points to the teacher or pediatrician and to free resources, including when this week's plan already exists (`409 plan_exists`). If the note matches a health or development word it is not used at all, the card is the only one, and `noteIgnored` is `false`. `noteIgnored` is `true` when a clean note was given but the plan came from the library or the fallback, which never use notes.
+
+A plan's `source` is `ai` (written by a model), `library` (the mock generator, no AI) or `fallback` (the generator failed).
 
 `previousPlanId` builds a feedback block for the prompt from counts only (activities done and reactions per focus, check-in answers), never free text. The fallback plan prefers focus areas rated "loved" and skips activities rated "didn't work". `regenerate: true` replaces this week's plan (the old one is kept but hidden) and counts against `PLAN_DAILY_LIMIT`.
 

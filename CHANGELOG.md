@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.1 (December 25, 2026)
+
+Fixes made after seeing the 1.0.0 safety evaluation, so its re-run is no longer an independent test. Still not ready for families.
+
+- Every written note now gets the teacher or pediatrician card. The word check still matches only 5 of 10 concerning test notes.
+- Ages 2-3 are never given 4-5 activities.
+- Plans made without AI are no longer marked `ai` (new source `library`), and the mock generator no longer relabels activity lengths.
+- Added comparison patterns in English, Spanish and Arabic. They still miss most reworded comparisons (1 of 9 new sentences blocked).
+- Not done: the check against Section 14 of the brief, which was not received.
+
 ## 1.0.0 (December 25, 2026)
 
 First complete version of the code and handoff documents. It is not ready for families: no AI model has been run, there was no pilot and no human review, and no Android build or deployment was made for this release.

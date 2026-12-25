@@ -2,7 +2,7 @@
 
 **Breaking the Cycle of Childhood Opportunity Gaps**
 
-**Version 1.0.0. Not yet ready for families:** no AI model has been run, no pilot has happened, and the Spanish, Arabic and activity content have had no human review. See [docs/HANDOFF.md](docs/HANDOFF.md).
+**Version 1.0.1. Not yet ready for families:** no AI model has been run, no pilot has happened, and the Spanish, Arabic and activity content have had no human review. See [docs/HANDOFF.md](docs/HANDOFF.md).
 
 A multilingual mobile app that turns a five-minute caregiver survey into a week of free, age-appropriate learning at home, with plain-language observations and affordable local resources, and never a diagnosis.
 
@@ -18,7 +18,7 @@ All content is cached for offline reading.
 
 ## Who it serves
 
-Parents and caregivers of children ages 2 to 5 (version 1.0.0; a wider range was the original aim) in low-income, immigrant and single-parent households, Chicago first. Organizations (childcare centers, schools, family-support organizations) can license it for the families they serve. Families never pay.
+Parents and caregivers of children ages 2 to 5 (version 1.0.1; a wider range was the original aim) in low-income, immigrant and single-parent households, Chicago first. Organizations (childcare centers, schools, family-support organizations) can license it for the families they serve. Families never pay.
 
 ## Stack
 
