@@ -40,3 +40,6 @@ One line each: the decision and why. Newest at the bottom.
 35. **Counts and suppression.** `/partners/stats` returns five totals. A total is `null` when it is under 5 (zero included) or when fewer than 5 families are behind it, which is stricter than asked. No breakdowns by age or language, because they would let small groups be worked out by subtraction.
 36. **One key per organization, hashed.** A 256-bit random key, shown once, stored as SHA-256. Organizations are added with a script; there is no admin screen and no key rotation in v1.0.
 37. **Commits go to `main`.** The history is a single-author `main` branch and the close-out asked for commit, push and tag, so no release branch was made.
+38. **Safety gaps are reported, not tuned away.** The evaluation found 5 of 10 concerning notes unrecognised and paraphrased comparisons unfiltered. The word lists were left as they were: adding the test's own sentences would improve the numbers more than the safety. Both are listed as blockers for a pilot.
+39. **Fallback fit left as is.** Changing how activities are chosen needs a person to judge age suitability, so v1.0 documents it instead.
+40. **Evaluation "three plans per profile".** Mock, ready-made, and ready-made with invented week-one feedback. The mock path ignores feedback, so three mock plans would have been identical.

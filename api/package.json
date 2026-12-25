@@ -10,6 +10,7 @@
     "dev": "tsx watch --env-file=.env src/server.ts",
     "build": "tsc --noEmit && node scripts/build.mjs",
     "start": "node dist/server.js",
+    "safety-eval": "tsx src/evaluation/run.ts",
     "create-org": "tsx --env-file=.env src/scripts/createOrg.ts",
     "test": "jest",
     "typecheck": "tsc --noEmit",
