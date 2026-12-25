@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { AppText } from "@/components/AppText";
 import { BackButton } from "@/components/BackButton";
 import { ScreenContainer } from "@/components/ScreenContainer";
-import { PrimaryButton } from "@/components/buttons";
+import { PrimaryButton, TextButton } from "@/components/buttons";
 import { colors, radius, spacing } from "@/theme/tokens";
 
 const POINTS = ["consent.point1", "consent.point2", "consent.point3"] as const;
@@ -16,7 +16,12 @@ export function ConsentScreen() {
   return (
     <ScreenContainer
       header={<BackButton onPress={() => router.back()} />}
-      footer={<PrimaryButton label={t("consent.cta")} onPress={() => router.push("/sign-in")} />}
+      footer={
+        <>
+          <PrimaryButton label={t("consent.cta")} onPress={() => router.push("/sign-in")} />
+          <TextButton label={t("consent.privacyLink")} onPress={() => router.push("/privacy")} />
+        </>
+      }
     >
       <AppText variant="title" accessibilityRole="header">
         {t("consent.title")}
@@ -24,7 +29,7 @@ export function ConsentScreen() {
       <View style={styles.points}>
         {POINTS.map((key) => (
           <View key={key} style={styles.card}>
-            <View style={styles.check}>
+            <View style={styles.check} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
               <Ionicons name="checkmark" size={20} color={colors.primary} />
             </View>
             <AppText variant="bodyLarge" style={styles.text}>

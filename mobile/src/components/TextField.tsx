@@ -18,7 +18,7 @@ export function TextField({ label, helper, error, counter, multiline, onFocus, o
   const { i18n } = useTranslation();
   const [focused, setFocused] = useState(false);
   const arabic = i18n.language === "ar";
-  const borderColor = error ? colors.danger : focused ? colors.primary : colors.border;
+  const borderColor = error ? colors.danger : focused ? colors.primary : colors.control;
   return (
     <View style={styles.wrap}>
       <AppText variant="small" weight="bold">
@@ -28,6 +28,7 @@ export function TextField({ label, helper, error, counter, multiline, onFocus, o
         {...rest}
         multiline={multiline}
         accessibilityLabel={label}
+        accessibilityHint={error ?? helper}
         placeholderTextColor={colors.muted}
         onFocus={(event) => {
           setFocused(true);
@@ -45,7 +46,7 @@ export function TextField({ label, helper, error, counter, multiline, onFocus, o
         textAlignVertical={multiline ? "top" : "center"}
       />
       {error ? (
-        <View style={styles.errorRow} accessibilityRole="alert">
+        <View style={styles.errorRow} accessibilityRole="alert" accessibilityLiveRegion="polite">
           <Ionicons name="alert-circle" size={18} color={colors.danger} />
           <AppText variant="small" color={colors.danger} style={styles.flex}>
             {error}

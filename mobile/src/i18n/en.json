@@ -25,8 +25,9 @@
     "title": "Before we start",
     "point1": "Plans are general learning ideas, not advice about your child's development.",
     "point2": "We never ask for your child's name, birthday or school. A nickname is enough.",
-    "point3": "Free, with no ads. We don't share or sell your data.",
-    "cta": "I understand"
+    "point3": "Free, with no ads. We don't sell your data.",
+    "cta": "I understand",
+    "privacyLink": "Read about your privacy"
   },
   "signIn": {
     "title": "Sign in with your email",
@@ -149,7 +150,8 @@
     "checkIn": "Weekly check-in",
     "noteIgnored": "We didn't use your note this time.",
     "newPlan": "Make a new plan",
-    "dayOne": "Day"
+    "dayOne": "Day",
+    "doneLabel": "Done"
   },
   "activity": {
     "needLabel": "What you need",
@@ -202,7 +204,7 @@
     "pastWeeks": "Past weeks",
     "newPlan": "Make a new plan",
     "privacyLabel": "Your privacy",
-    "privacyBody": "We keep your email, your plan settings and your plans. We never ask for your child's name, birthday or school, and we never sell or share your data.",
+    "privacyBody": "We keep your email, your children's nicknames and ages, your answers and your plans. We never ask for your child's name, birthday or school, and we never sell your data.",
     "about": "About and privacy",
     "signOut": "Sign out",
     "deleteData": "Delete my data",
@@ -240,12 +242,25 @@
     "whatNotBody": "It is not a test or an evaluation. It gives general learning ideas, not advice about your child's development.",
     "keepHeading": "What we keep",
     "keep1": "Your email, to sign you in",
-    "keep2": "Your answers and your plans",
+    "keep2": "For each child: a nickname, an age group and the languages at home",
     "neverHeading": "What we never do",
     "never1": "Ask for your child's name, birthday or school",
     "never2": "Show ads",
-    "never3": "Sell or share your data",
-    "done": "Done"
+    "never3": "Sell your data or give it to advertisers",
+    "done": "Done",
+    "keep3": "Your survey choices, your plans, and what you tap about them (done, how it went, the weekly questions)",
+    "keep4": "If you typed a partner code, which organization you came from",
+    "keep5": "A copy of your plans on this phone, so you can read them without internet",
+    "noteHeading": "The optional note",
+    "noteBody": "Your note is used once, to make that plan. We do not save it or write it in our logs. The app looks for some health words and then shows a suggestion to talk with a teacher or doctor. It can miss things, so please ask them yourself if you have a question.",
+    "aiHeading": "AI plan writing",
+    "aiBody": "If AI plan writing is turned on, your survey choices, counts of how last week went and your note are sent to Anthropic, the company that makes the AI, to write the plan. Your email, your child's nickname and your partner code are not sent. Without it, plans come from our own activity list.",
+    "partnerHeading": "Partner organizations",
+    "partnerBody": "If you used a partner code, that organization can see totals only, such as how many families made a plan. It cannot see names, emails, notes, answers or plans. Totals under 5 are hidden.",
+    "helpersHeading": "Companies that help run the app",
+    "helpersBody": "The data is stored in a MongoDB database, the server is built to run on Render, and sign-in emails are sent with Resend. They handle data only to provide that service. Sign-in codes stop working after 10 minutes.",
+    "deleteHeading": "Deleting your data",
+    "deleteBody": "We keep your data until you delete it. In Settings, choose Delete my data. It removes your email, children, answers and plans from our database and from this phone. You can also remove one child and their plans."
   },
   "offline": {
     "banner": "You're offline. Your changes are saved on this phone and will send when you're back online."

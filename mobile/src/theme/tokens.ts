@@ -6,6 +6,8 @@ export const colors = {
   card: "#FFFFFF",
   border: "#C9DAD8",
   borderSoft: "#D5E3E1",
+  /** Edges that show where a field, checkbox or radio is: at least 3:1 (WCAG 1.4.11). */
+  control: "#5F7F81",
   text: "#12292B",
   muted: "#3F5A5C",
   noticeBg: "#FDF3DC",

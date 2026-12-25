@@ -7,10 +7,19 @@ import { ScreenContainer } from "@/components/ScreenContainer";
 import { PrimaryButton } from "@/components/buttons";
 import { colors, spacing } from "@/theme/tokens";
 
-const BULLETS = [
-  { heading: "about.keepHeading", items: ["about.keep1", "about.keep2"] },
+type Section = { heading: string; body?: string; items?: readonly string[] };
+
+const SECTIONS: readonly Section[] = [
+  { heading: "about.whatIsHeading", body: "about.whatIsBody" },
+  { heading: "about.whatNotHeading", body: "about.whatNotBody" },
+  { heading: "about.keepHeading", items: ["about.keep1", "about.keep2", "about.keep3", "about.keep4", "about.keep5"] },
+  { heading: "about.noteHeading", body: "about.noteBody" },
+  { heading: "about.aiHeading", body: "about.aiBody" },
+  { heading: "about.partnerHeading", body: "about.partnerBody" },
+  { heading: "about.helpersHeading", body: "about.helpersBody" },
   { heading: "about.neverHeading", items: ["about.never1", "about.never2", "about.never3"] },
-] as const;
+  { heading: "about.deleteHeading", body: "about.deleteBody" },
+];
 
 export function PrivacyScreen() {
   const { t } = useTranslation();
@@ -24,32 +33,19 @@ export function PrivacyScreen() {
         {t("about.title")}
       </AppText>
 
-      <View style={styles.section}>
-        <AppText variant="heading" accessibilityRole="header">
-          {t("about.whatIsHeading")}
-        </AppText>
-        <AppText variant="bodyLarge" color={colors.muted}>
-          {t("about.whatIsBody")}
-        </AppText>
-      </View>
-
-      <View style={styles.section}>
-        <AppText variant="heading" accessibilityRole="header">
-          {t("about.whatNotHeading")}
-        </AppText>
-        <AppText variant="bodyLarge" color={colors.muted}>
-          {t("about.whatNotBody")}
-        </AppText>
-      </View>
-
-      {BULLETS.map((group) => (
-        <View key={group.heading} style={styles.section}>
+      {SECTIONS.map((section) => (
+        <View key={section.heading} style={styles.section}>
           <AppText variant="heading" accessibilityRole="header">
-            {t(group.heading)}
+            {t(section.heading)}
           </AppText>
-          {group.items.map((item) => (
+          {section.body ? (
+            <AppText variant="bodyLarge" color={colors.muted}>
+              {t(section.body)}
+            </AppText>
+          ) : null}
+          {section.items?.map((item) => (
             <View key={item} style={styles.bullet}>
-              <AppText variant="bodyLarge" color={colors.muted}>
+              <AppText variant="bodyLarge" color={colors.muted} accessibilityElementsHidden importantForAccessibility="no">
                 •
               </AppText>
               <AppText variant="bodyLarge" color={colors.muted} style={styles.bulletText}>

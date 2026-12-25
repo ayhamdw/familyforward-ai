@@ -20,7 +20,7 @@ export function CodeInput({ value, onChange, length = 6, error, disabled, label 
   const inputRef = useRef<ComponentRef<typeof TextInput>>(null);
   const digits = value.split("");
   return (
-    <Pressable accessibilityRole="none" onPress={() => inputRef.current?.focus()} style={styles.row}>
+    <Pressable accessible={false} onPress={() => inputRef.current?.focus()} style={styles.row}>
       <TextInput
         ref={inputRef}
         value={value}
@@ -31,9 +31,10 @@ export function CodeInput({ value, onChange, length = 6, error, disabled, label 
         autoComplete="one-time-code"
         textContentType="oneTimeCode"
         accessibilityLabel={label}
+        caretHidden
         style={styles.hidden}
       />
-      <View style={styles.boxes} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+      <View style={styles.boxes} pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
         {Array.from({ length }, (_, index) => {
           const digit = digits[index];
           return (
@@ -56,15 +57,15 @@ export function CodeInput({ value, onChange, length = 6, error, disabled, label 
 
 const styles = StyleSheet.create({
   row: { minHeight: 64 },
-  hidden: { position: "absolute", opacity: 0, width: 1, height: 1 },
+  hidden: { ...StyleSheet.absoluteFill, zIndex: 1, color: "transparent", backgroundColor: "transparent" },
   // The code is entered left to right in every language, so the boxes do not mirror.
   boxes: { flexDirection: "row", direction: "ltr", gap: spacing.sm },
   box: {
     flex: 1,
-    height: 60,
+    minHeight: 60,
     borderRadius: radius.button,
     borderWidth: 2,
-    borderColor: colors.border,
+    borderColor: colors.control,
     backgroundColor: colors.card,
     alignItems: "center",
     justifyContent: "center",

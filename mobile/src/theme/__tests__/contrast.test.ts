@@ -36,4 +36,12 @@ describe("color contrast (WCAG AA, 4.5:1 for text)", () => {
   ])("%s", (_name, foreground, background) => {
     expect(contrast(foreground, background)).toBeGreaterThanOrEqual(4.5);
   });
+
+  it.each([
+    ["control on card", colors.control, colors.card],
+    ["control on bg", colors.control, colors.bg],
+    ["control on primaryTint", colors.control, colors.primaryTint],
+  ])("%s is at least 3:1 (field, checkbox and radio edges)", (_name, foreground, background) => {
+    expect(contrast(foreground, background)).toBeGreaterThanOrEqual(3);
+  });
 });

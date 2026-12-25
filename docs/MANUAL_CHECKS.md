@@ -24,6 +24,13 @@ Tick each one on a real Android phone unless it says otherwise. Note the phone m
 - [ ] The reading order makes sense on the plan screen, the activity screen and the check-in.
 - [ ] Links open the browser; phone numbers open the dialer.
 
+## Changed in 1.0.0, not yet seen on a device
+- [ ] Code screen: tapping the six boxes opens the number pad, typed digits show in the boxes, no second copy of the digits shows on top, and TalkBack reads "6-digit code".
+- [ ] Bottom sheets (language, sign out, delete) open, scroll at the largest font size and close.
+- [ ] The darker field, checkbox and radio borders look right.
+- [ ] Sign-in shows the optional partner code field; a wrong code offers to continue without it.
+- [ ] The privacy page opens from the consent screen and from Settings, in all three languages.
+
 ## Offline
 - [ ] Open the app online once, make a plan, and open an activity. Turn on airplane mode and restart the app: the plan, past weeks, children and the free resources (Help tab) still read correctly.
 - [ ] In airplane mode, tap "We did it" and pick a reaction. It shows at once. Turn the network back on: the change is sent (check in the API or Atlas).

@@ -26,8 +26,9 @@
     "title": "Antes de empezar",
     "point1": "Los planes son ideas generales de aprendizaje, no consejos sobre el desarrollo de su hijo o hija.",
     "point2": "Nunca le pedimos el nombre, la fecha de nacimiento ni la escuela de su hijo o hija. Basta con un apodo.",
-    "point3": "Gratis y sin anuncios. No compartimos ni vendemos sus datos.",
-    "cta": "Entiendo"
+    "point3": "Gratis y sin anuncios. No vendemos sus datos.",
+    "cta": "Entiendo",
+    "privacyLink": "Lea sobre su privacidad"
   },
   "signIn": {
     "title": "Inicie sesión con su correo",
@@ -150,7 +151,8 @@
     "checkIn": "Repaso de la semana",
     "noteIgnored": "Esta vez no usamos su nota.",
     "newPlan": "Hacer un plan nuevo",
-    "dayOne": "Día"
+    "dayOne": "Día",
+    "doneLabel": "Hecho"
   },
   "activity": {
     "needLabel": "Lo que necesita",
@@ -204,7 +206,7 @@
     "pastWeeks": "Semanas anteriores",
     "newPlan": "Crear un plan nuevo",
     "privacyLabel": "Su privacidad",
-    "privacyBody": "Guardamos su correo, la configuración de su plan y sus planes. Nunca pedimos el nombre, la fecha de nacimiento ni la escuela de su hijo o hija, y nunca vendemos ni compartimos sus datos.",
+    "privacyBody": "Guardamos su correo, el apodo y la edad de sus hijos, sus respuestas y sus planes. Nunca pedimos el nombre, la fecha de nacimiento ni la escuela de su hijo o hija, y nunca vendemos sus datos.",
     "about": "Acerca de y privacidad",
     "signOut": "Cerrar sesión",
     "deleteData": "Borrar mis datos",
@@ -243,12 +245,25 @@
     "whatNotBody": "No es una prueba ni un examen. Ofrece ideas generales de aprendizaje, no consejos sobre el desarrollo de su hijo o hija.",
     "keepHeading": "Qué guardamos",
     "keep1": "Su correo, para iniciar su sesión",
-    "keep2": "Sus respuestas y sus planes",
+    "keep2": "De cada niño o niña: un apodo, un grupo de edad y los idiomas de casa",
     "neverHeading": "Qué nunca hacemos",
     "never1": "Pedir el nombre, la fecha de nacimiento o la escuela de su hijo o hija",
     "never2": "Mostrar anuncios",
-    "never3": "Vender o compartir sus datos",
-    "done": "Listo"
+    "never3": "Vender sus datos o dárselos a anunciantes",
+    "done": "Listo",
+    "keep3": "Sus respuestas, sus planes y lo que marca sobre ellos (hecho, cómo le fue, las preguntas de la semana)",
+    "keep4": "Si escribió un código de socio, de qué organización vino",
+    "keep5": "Una copia de sus planes en este teléfono, para leerlos sin internet",
+    "noteHeading": "La nota opcional",
+    "noteBody": "Su nota se usa una sola vez, para crear ese plan. No la guardamos ni la escribimos en nuestros registros. La app busca algunas palabras sobre salud y entonces sugiere hablar con un maestro o médico. Puede pasar cosas por alto, así que pregúnteles usted si tiene una duda.",
+    "aiHeading": "Planes escritos con IA",
+    "aiBody": "Si la escritura con inteligencia artificial está activada, sus respuestas, un conteo de cómo fue la semana pasada y su nota se envían a Anthropic, la empresa que crea la IA, para escribir el plan. No se envían su correo, el apodo de su hijo o hija ni su código de socio. Sin ella, los planes salen de nuestra propia lista de actividades.",
+    "partnerHeading": "Organizaciones socias",
+    "partnerBody": "Si usó un código de socio, esa organización solo puede ver totales, como cuántas familias crearon un plan. No puede ver nombres, correos, notas, respuestas ni planes. Los totales menores de 5 se ocultan.",
+    "helpersHeading": "Empresas que ayudan a que la app funcione",
+    "helpersBody": "Los datos se guardan en una base de datos de MongoDB, el servidor está hecho para funcionar en Render y los correos para iniciar sesión se envían con Resend. Usan los datos solo para dar ese servicio. Los códigos de inicio de sesión dejan de funcionar a los 10 minutos.",
+    "deleteHeading": "Borrar sus datos",
+    "deleteBody": "Guardamos sus datos hasta que usted los borre. En Ajustes, elija Borrar mis datos. Se borran su correo, sus hijos, sus respuestas y sus planes de nuestra base de datos y de este teléfono. También puede quitar a un solo niño o niña con sus planes."
   },
   "offline": {
     "banner": "No tiene conexión. Sus cambios se guardan en este teléfono y se enviarán cuando vuelva a conectarse."

@@ -22,6 +22,7 @@ export function ProgressHeader({ step, total = 5, onBack }: Props) {
         testID="progress-bar"
         accessible
         accessibilityRole="progressbar"
+        accessibilityLabel={t("survey.progress", { current: formatNumber(step, i18n.language), total: formatNumber(total, i18n.language) })}
         accessibilityValue={{ min: 0, max: total, now: step }}
         style={styles.track}
       >

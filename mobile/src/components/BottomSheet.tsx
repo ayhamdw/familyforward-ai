@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Modal, Pressable, StyleSheet, View } from "react-native";
+import { Modal, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { useTranslation } from "react-i18next";
 import { colors, radius, sizes, spacing } from "@/theme/tokens";
 import { AppText } from "./AppText";
@@ -26,16 +26,18 @@ export function BottomSheet({ visible, onClose, title, body, children }: Props) 
           style={styles.scrim}
         />
         <View style={styles.sheet} accessibilityViewIsModal>
-          <View style={styles.handle} />
-          <AppText variant="heading" accessibilityRole="header">
-            {title}
-          </AppText>
-          {body ? (
-            <AppText variant="body" color={colors.muted}>
-              {body}
+          <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+            <View style={styles.handle} />
+            <AppText variant="heading" accessibilityRole="header">
+              {title}
             </AppText>
-          ) : null}
-          <View style={styles.actions}>{children}</View>
+            {body ? (
+              <AppText variant="body" color={colors.muted}>
+                {body}
+              </AppText>
+            ) : null}
+            <View style={styles.actions}>{children}</View>
+          </ScrollView>
         </View>
       </View>
     </Modal>
@@ -45,8 +47,9 @@ export function BottomSheet({ visible, onClose, title, body, children }: Props) 
 const styles = StyleSheet.create({
   root: { flex: 1, justifyContent: "flex-end" },
   scrim: { ...StyleSheet.absoluteFill, backgroundColor: colors.scrim },
+  content: { gap: spacing.md },
   sheet: {
-    gap: spacing.md,
+    maxHeight: "90%",
     padding: sizes.screenPadding,
     paddingBottom: spacing.xxxl,
     borderTopStartRadius: radius.sheet,

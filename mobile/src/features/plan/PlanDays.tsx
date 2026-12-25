@@ -35,6 +35,7 @@ export function PlanDays({ plan, readOnly }: Props) {
             meta={meta}
             title={day.activity.title}
             done={day.done}
+            doneLabel={t("plan.doneLabel")}
             onPress={() =>
               router.push({
                 pathname: "/activity/[id]",

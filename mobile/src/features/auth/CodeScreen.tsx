@@ -172,7 +172,7 @@ export function CodeScreen() {
             {t("code.resendPrompt")}
           </AppText>
           {secondsLeft > 0 ? (
-            <AppText variant="body" weight="bold" color={colors.primary} accessibilityLiveRegion="polite">
+            <AppText variant="body" weight="bold" color={colors.primary}>
               {t("code.resendIn", { time: formatNumber(formatCountdown(secondsLeft), i18n.language) })}
             </AppText>
           ) : (

@@ -12,16 +12,18 @@ type Props = {
   meta: string;
   title: string;
   done?: boolean;
+  /** Read aloud for a finished day: the check mark alone says nothing to a screen reader. */
+  doneLabel?: string;
   showChevron?: boolean;
   onPress: () => void;
   accessibilityLabel?: string;
 };
 
-export function DayCard({ dayLabel, dayNumber, meta, title, done, showChevron = true, onPress, accessibilityLabel }: Props) {
+export function DayCard({ dayLabel, dayNumber, meta, title, done, doneLabel, showChevron = true, onPress, accessibilityLabel }: Props) {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={accessibilityLabel ?? `${dayLabel} ${dayNumber}, ${title}, ${meta}`}
+      accessibilityLabel={accessibilityLabel ?? [`${dayLabel} ${dayNumber}`, title, meta, done ? doneLabel : undefined].filter(Boolean).join(", ")}
       onPress={onPress}
       style={({ pressed }) => [styles.card, pressed && styles.pressed]}
     >
@@ -60,8 +62,9 @@ const styles = StyleSheet.create({
     backgroundColor: colors.card,
   },
   badge: {
-    width: 56,
-    height: 56,
+    minWidth: 56,
+    minHeight: 56,
+    paddingHorizontal: spacing.xs,
     borderRadius: radius.button,
     backgroundColor: colors.primary,
     alignItems: "center",

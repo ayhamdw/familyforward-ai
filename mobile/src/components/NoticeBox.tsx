@@ -34,7 +34,7 @@ export function NoticeBox({ variant, heading, lead, children, icon }: Props) {
       accessibilityRole={variant === "error" ? "alert" : undefined}
       style={[styles.box, { backgroundColor: palette.bg, borderColor: palette.border }]}
     >
-      {iconName ? <Ionicons name={iconName} size={22} color={palette.fg} style={styles.icon} /> : null}
+      {iconName ? <Ionicons name={iconName} size={22} color={palette.fg} style={styles.icon} accessibilityElementsHidden importantForAccessibility="no" /> : null}
       <View style={styles.text}>
         {heading ? <SectionLabel color={palette.fg}>{heading}</SectionLabel> : null}
         <AppText variant="body" color={palette.fg}>
