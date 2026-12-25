@@ -20,8 +20,8 @@ export const isOfflineError = (error: unknown): boolean =>
   error instanceof ApiError && (error.kind === "offline" || error.kind === "timeout");
 
 /** Verifies the code. On success the token goes to the secure store and the parent is signed in. */
-export async function signInWithCode(email: string, code: string) {
-  const result = await api.verifyCode(email, code);
+export async function signInWithCode(email: string, code: string, partnerCode?: string) {
+  const result = await api.verifyCode(email, code, partnerCode);
   if (result.status === "ok") {
     await setToken(result.token);
     useAuthStore.getState().signIn(email);

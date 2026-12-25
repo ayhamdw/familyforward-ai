@@ -19,6 +19,7 @@ export function SignInScreen() {
   const { demo } = useLocalSearchParams<{ demo?: string }>();
   const [email, setEmail] = useState(demo === "invalid" ? "maria@example" : "");
   const [showError, setShowError] = useState(demo === "invalid");
+  const [partnerCode, setPartnerCode] = useState("");
   const [sending, setSending] = useState(false);
   const [failure, setFailure] = useState<string | null>(null);
 
@@ -32,7 +33,8 @@ export function SignInScreen() {
     try {
       const trimmed = email.trim();
       await api.requestCode(trimmed);
-      router.push({ pathname: "/code", params: { email: trimmed } });
+      const partner = partnerCode.trim();
+      router.push({ pathname: "/code", params: { email: trimmed, ...(partner ? { partner } : {}) } });
     } catch (error) {
       if (error instanceof ApiError && error.code === "invalid_email") setShowError(true);
       else setFailure(error instanceof ApiError && error.status === 429 ? "errors.rateLimited" : "errors.network");
@@ -69,6 +71,15 @@ export function SignInScreen() {
         textContentType="emailAddress"
         returnKeyType="send"
         onSubmitEditing={() => void submit()}
+      />
+      <TextField
+        label={t("signIn.partnerLabel")}
+        value={partnerCode}
+        onChangeText={setPartnerCode}
+        helper={t("signIn.partnerHelper")}
+        maxLength={20}
+        autoCapitalize="characters"
+        autoCorrect={false}
       />
       {failure ? <NoticeBox variant="error">{t(failure)}</NoticeBox> : null}
     </ScreenContainer>

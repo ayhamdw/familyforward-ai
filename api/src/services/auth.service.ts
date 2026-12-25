@@ -1,7 +1,7 @@
 import jwt from "jsonwebtoken";
 import { ApiError } from "../lib/apiError";
 import { generateCode, hashCode, hashEmail, normalizeEmail, safeEqualHex } from "../lib/crypto";
-import { AuthCode, Parent } from "../models";
+import { AuthCode, Organization, Parent } from "../models";
 import type { Mailer } from "./mailer";
 
 export const CODE_TTL_MS = 10 * 60 * 1000;
@@ -44,8 +44,8 @@ export class AuthService {
     }
   }
 
-  /** Checks a code. On success returns a token for the parent. */
-  async verifyCode(rawEmail: string, code: string): Promise<{ token: string; parentId: string }> {
+  /** Checks a code. On success returns a token for the parent. A partner code counts only for a new account. */
+  async verifyCode(rawEmail: string, code: string, partnerCode?: string): Promise<{ token: string; parentId: string }> {
     const email = normalizeEmail(rawEmail);
     const emailHash = hashEmail(this.config.codeHmacSecret, email);
 
@@ -64,6 +64,13 @@ export class AuthService {
       throw new ApiError(400, "invalid_code", "That code is not right.");
     }
 
+    // Checked only after the emailed code is right, so partner codes cannot be guessed anonymously.
+    // The row is kept, so the parent can try again with the same emailed code.
+    const organization = partnerCode ? await Organization.findOne({ partnerCode }) : null;
+    if (partnerCode && !organization) {
+      throw new ApiError(400, "invalid_partner_code", "That partner code is not right.");
+    }
+
     // Single use: only the request that deletes the row can sign in.
     const deleted = await AuthCode.deleteOne({ emailHash, codeHash: row.codeHash });
     if (deleted.deletedCount !== 1) {
@@ -73,7 +80,7 @@ export class AuthService {
     const now = new Date();
     const parent = await Parent.findOneAndUpdate(
       { email },
-      { $set: { lastLoginAt: now }, $setOnInsert: { createdAt: now } },
+      { $set: { lastLoginAt: now }, $setOnInsert: { createdAt: now, ...(organization ? { organizationId: organization._id } : {}) } },
       { upsert: true, returnDocument: "after" },
     );
     const parentId = String(parent._id);

@@ -35,7 +35,9 @@
     "emailPlaceholder": "you@example.com",
     "emailHelper": "We only use your email to sign you in.",
     "emailError": "Please enter a full email address, like name@example.com.",
-    "cta": "Send code"
+    "cta": "Send code",
+    "partnerLabel": "Partner code (optional)",
+    "partnerHelper": "If a school or family program gave you a code, type it here. It only counts when you first create your account."
   },
   "code": {
     "title": "Check your email",
@@ -52,7 +54,9 @@
     "lockedTitle": "This code can't be used",
     "lockedBody": "Codes work for 10 minutes and allow 5 tries. Let's send you a new one.",
     "sendNew": "Send a new code",
-    "differentEmail": "Use a different email"
+    "differentEmail": "Use a different email",
+    "partnerWrong": "That partner code isn't right. Go back to fix it, or continue without it.",
+    "partnerSkip": "Continue without a partner code"
   },
   "sessionExpired": {
     "title": "Please sign in again",

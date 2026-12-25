@@ -105,7 +105,7 @@ Errors always look like `{"error":{"code":"...","message":"..."}}`. No stack tra
 | `GET /health` | no | `200 {"status":"ok",...}` | |
 | `GET /health/db` | no | `200 {"db":"up"}` | `503 {"db":"down"}` |
 | `POST /auth/request-code` `{email}` | no | `200 {"ok":true}`, same for every email | `400 invalid_email`, `429 rate_limited` |
-| `POST /auth/verify` `{email, code}` | no | `200 {"token"}` | `400 invalid_code`, `400 code_expired`, `429 rate_limited` |
+| `POST /auth/verify` `{email, code, partnerCode?}` | no | `200 {"token"}` | `400 invalid_code`, `400 code_expired`, `400 invalid_partner_code`, `429 rate_limited` |
 | `POST /children` `{nickname, ageBand, homeLanguages}` | yes | `201` child | `400 invalid_child`, `409 child_limit` (max 4) |
 | `GET /children` | yes | `200 {"children":[...]}` | |
 | `PATCH /children/:id` | yes | `200` child | `400 invalid_child`, `404 child_not_found` |
@@ -116,6 +116,13 @@ Errors always look like `{"error":{"code":"...","message":"..."}}`. No stack tra
 | `PATCH /plans/:planId/activities/:index` `{done, reaction}` | yes | `200` plan | `400 invalid_update`, `404 plan_not_found`, `404 activity_not_found` |
 | `POST /plans/:planId/checkin` `{answers}` | yes | `200` plan | `400 invalid_checkin`, `404 plan_not_found` |
 | `DELETE /me` | yes | `204`, deletes parent, children, surveys, plans, codes | |
+| `GET /partners/stats` | organization key | `200` aggregate counts | `401 unauthorized`, `429 rate_limited` |
+
+## Partner organizations
+
+Add one with `npm run create-org -w api -- "Organization name"`. It writes to the database named in `api/.env` and prints a family code (typed by parents at signup, only for new accounts) and a stats key (shown once; only its hash is stored). The organization reads its counts with `curl -H "authorization: Bearer <stats key>" <api>/partners/stats`.
+
+The answer holds counts only: `families`, `childProfiles`, `weeklyPlans`, `activitiesDone`, `checkInsCompleted`. A count is `null` (suppressed) when it is under 5 or comes from fewer than 5 families. Known limit: someone who reads the counts often can see how they change when one family acts, so share the key only with a contact who has agreed not to try to single families out. There is no endpoint to change or revoke a key; delete the organization document and create a new one.
 
 Survey body: `language` (`en|es|ar`), `focusAreas` (1-2), `interests`, `materials`, `minutesPerDay` (5|10|20), `daysPerWeek` (2|3|5), `childId`, optional `note` (max 140 characters), optional `previousPlanId`, optional `regenerate`. There is no age field: the age band and home languages come from the child record. Extra fields are rejected.
 

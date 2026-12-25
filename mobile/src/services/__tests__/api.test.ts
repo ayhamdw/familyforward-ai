@@ -100,3 +100,17 @@ describe("demo api (synthetic profile)", () => {
     expect(await api.listChildren()).toEqual([]);
   });
 });
+
+describe("partner code", () => {
+  it("is sent only when given, and an unknown one is reported apart from a wrong email code", async () => {
+    const ok = fakeHttp(() => ({ token: "t" }));
+    await createRealApi(ok.http as never).verifyCode("a@b.co", "123456", "ABCD2345");
+    await createRealApi(ok.http as never).verifyCode("a@b.co", "123456", "");
+    const bodies = ok.calls.map((call) => JSON.stringify(call));
+    expect(bodies[0]).toContain("ABCD2345");
+    expect(bodies[1]).not.toContain("partnerCode");
+
+    const bad = fakeHttp(() => new ApiError("client", 400, "invalid_partner_code"));
+    expect(await createRealApi(bad.http as never).verifyCode("a@b.co", "123456", "NOPE2345")).toEqual({ status: "badPartnerCode" });
+  });
+});

@@ -36,3 +36,7 @@ One line each: the decision and why. Newest at the bottom.
 32. **Expo patch versions aligned.** `expo-doctor` asked for 13 patch updates; they were applied with `expo install --fix` and the lock file was re-resolved so there are no duplicate native modules.
 33. **No new tracking.** The only new dependency is `expo-secure-store` (Expo's own module, uses the OS keystore). The rest are Expo patch bumps.
 
+34. **Partner code is signup only.** It is applied when the account is first created and never changes an existing account. It is checked only after the emailed code is correct, so codes cannot be guessed anonymously, and a wrong one does not use up the emailed code.
+35. **Counts and suppression.** `/partners/stats` returns five totals. A total is `null` when it is under 5 (zero included) or when fewer than 5 families are behind it, which is stricter than asked. No breakdowns by age or language, because they would let small groups be worked out by subtraction.
+36. **One key per organization, hashed.** A 256-bit random key, shown once, stored as SHA-256. Organizations are added with a script; there is no admin screen and no key rotation in v1.0.
+37. **Commits go to `main`.** The history is a single-author `main` branch and the close-out asked for commit, push and tag, so no release branch was made.

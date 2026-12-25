@@ -31,7 +31,8 @@ function formatCountdown(seconds: number): string {
 export function CodeScreen() {
   const { t, i18n } = useTranslation();
   const router = useRouter();
-  const { email = "", demo } = useLocalSearchParams<{ email?: string; demo?: string }>();
+  const { email = "", demo, partner } = useLocalSearchParams<{ email?: string; demo?: string; partner?: string }>();
+  const [badPartnerCode, setBadPartnerCode] = useState(false);
   const [networkError, setNetworkError] = useState(false);
 
   // The dev menu can open this screen already in the wrong-code or locked state.
@@ -63,21 +64,24 @@ export function CodeScreen() {
     setSecondsLeft(RESEND_SECONDS);
   };
 
-  const verify = async () => {
+  const verify = async (partnerCode: string | undefined = partner) => {
     if (status === "wrong" && code.length < CODE_LENGTH) {
       setStatus("idle");
       return;
     }
     setVerifying(true);
     setNetworkError(false);
+    setBadPartnerCode(false);
     try {
-      const result = await signInWithCode(email, code);
+      const result = await signInWithCode(email, code, partnerCode);
       if (result.status === "ok") {
         // Load this parent's children and plans (a returning parent skips the survey), then go on.
         await refreshAll();
         const store = useChildrenStore.getState();
         if (store.children.length === 0) startSurvey(router);
         else router.replace("/plan");
+      } else if (result.status === "badPartnerCode") {
+        setBadPartnerCode(true);
       } else if (result.status === "wrong") {
         const left = triesLeft - 1;
         if (left <= 0) {
@@ -145,6 +149,13 @@ export function CodeScreen() {
         <CodeInput value={code} onChange={setCode} error={wrong} label={t("code.label")} />
       </View>
       {networkError ? <NoticeBox variant="error">{t("errors.network")}</NoticeBox> : null}
+      {badPartnerCode ? (
+        <>
+          <NoticeBox variant="error">{t("code.partnerWrong")}</NoticeBox>
+          {/* The emailed code is still good: join without a partner, or go back and retype the partner code. */}
+          <TextButton label={t("code.partnerSkip")} onPress={() => void verify("")} />
+        </>
+      ) : null}
       {wrong ? (
         <>
           <NoticeBox variant="error">{t("code.wrong", { tries: formatNumber(triesLeft, i18n.language) })}</NoticeBox>

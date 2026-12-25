@@ -10,6 +10,7 @@ import { authRouter, type AuthLimits } from "./routes/auth";
 import { childrenRouter } from "./routes/children";
 import { healthRouter } from "./routes/health";
 import { meRouter } from "./routes/me";
+import { partnersRouter } from "./routes/partners";
 import { plansRouter } from "./routes/plans";
 import { AuthService } from "./services/auth.service";
 import type { Mailer } from "./services/mailer";
@@ -65,6 +66,8 @@ export function createApp(config: AppConfig): Express {
   );
   app.use("/children", childrenRouter({ jwtSecret: config.jwtSecret }));
   app.use("/me", meRouter({ jwtSecret: config.jwtSecret, codeHmacSecret: config.codeHmacSecret }));
+
+  app.use("/partners", partnersRouter());
 
   app.use(notFound);
   app.use(errorHandler);

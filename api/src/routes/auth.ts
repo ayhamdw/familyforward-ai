@@ -9,7 +9,13 @@ import type { AuthService } from "../services/auth.service";
 
 const EmailSchema = z.string().trim().max(254).pipe(z.email());
 const RequestCodeSchema = z.object({ email: EmailSchema });
-const VerifyCodeSchema = z.object({ email: EmailSchema, code: z.string().regex(/^\d{6}$/) });
+// Families type this from paper: spaces and case are forgiven, and an empty box means none.
+const PartnerCodeSchema = z
+  .string()
+  .max(40)
+  .transform((value) => value.replace(/\s+/g, "").toUpperCase() || undefined)
+  .optional();
+const VerifyCodeSchema = z.object({ email: EmailSchema, code: z.string().regex(/^\d{6}$/), partnerCode: PartnerCodeSchema });
 
 export type AuthLimits = {
   windowMs: number;
@@ -81,7 +87,7 @@ export function authRouter(auth: AuthService, limits: AuthLimits = DEFAULT_AUTH_
         if (!parsed.success) {
           throw new ApiError(400, "invalid_input", "Enter your email and the 6-digit code.");
         }
-        const { token } = await auth.verifyCode(parsed.data.email, parsed.data.code);
+        const { token } = await auth.verifyCode(parsed.data.email, parsed.data.code, parsed.data.partnerCode);
         res.status(200).json({ token });
       } catch (err) {
         next(err);

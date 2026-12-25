@@ -36,7 +36,9 @@
     "emailPlaceholder": "usted@ejemplo.com",
     "emailHelper": "Solo usamos su correo para iniciar su sesión.",
     "emailError": "Escriba una dirección de correo completa, como nombre@ejemplo.com.",
-    "cta": "Enviar código"
+    "cta": "Enviar código",
+    "partnerLabel": "Código de socio (opcional)",
+    "partnerHelper": "Si una escuela o programa para familias le dio un código, escríbalo aquí. Solo cuenta cuando crea su cuenta por primera vez."
   },
   "code": {
     "title": "Revise su correo",
@@ -53,7 +55,9 @@
     "lockedTitle": "Este código no se puede usar",
     "lockedBody": "Los códigos funcionan por 10 minutos y permiten 5 intentos. Le enviaremos uno nuevo.",
     "sendNew": "Enviar un código nuevo",
-    "differentEmail": "Usar otro correo"
+    "differentEmail": "Usar otro correo",
+    "partnerWrong": "Ese código de socio no es correcto. Regrese para corregirlo o continúe sin él.",
+    "partnerSkip": "Continuar sin código de socio"
   },
   "sessionExpired": {
     "title": "Inicie sesión de nuevo",

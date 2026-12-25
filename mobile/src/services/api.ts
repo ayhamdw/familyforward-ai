@@ -23,7 +23,7 @@ import { createDemoApi } from "./demoApi";
 
 export { ApiError } from "./http";
 
-export type VerifyResult = { status: "ok"; token: string } | { status: "wrong" } | { status: "locked" };
+export type VerifyResult = { status: "ok"; token: string } | { status: "wrong" } | { status: "locked" } | { status: "badPartnerCode" };
 
 export type PlanRequest = {
   childId: string;
@@ -38,7 +38,7 @@ export type PlanRequest = {
 /** Everything the app needs from the server. */
 export interface Api {
   requestCode(email: string): Promise<void>;
-  verifyCode(email: string, code: string): Promise<VerifyResult>;
+  verifyCode(email: string, code: string, partnerCode?: string): Promise<VerifyResult>;
   listChildren(): Promise<ChildDto[]>;
   createChild(input: ChildInput): Promise<ChildDto>;
   updateChild(id: string, patch: Partial<ChildInput>): Promise<ChildDto>;
@@ -64,14 +64,15 @@ export function createRealApi(http: HttpClient): Api {
     async requestCode(email) {
       await http.request("POST", "/auth/request-code", { email }, { auth: false });
     },
-    async verifyCode(email, code) {
+    async verifyCode(email, code, partnerCode) {
       try {
-        const data = await http.request<{ token?: unknown }>("POST", "/auth/verify", { email, code }, { auth: false });
+        const data = await http.request<{ token?: unknown }>("POST", "/auth/verify", { email, code, ...(partnerCode ? { partnerCode } : {}) }, { auth: false });
         if (typeof data.token !== "string") throw new ApiError("server");
         return { status: "ok", token: data.token };
       } catch (error) {
         if (error instanceof ApiError && error.kind === "client") {
           if (error.code === "invalid_code") return { status: "wrong" };
+          if (error.code === "invalid_partner_code") return { status: "badPartnerCode" };
           return { status: "locked" };
         }
         if (error instanceof ApiError && error.status === 429) return { status: "locked" };
