@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Graded `docs/ACCEPTANCE.md` against Section 14 of the brief: 2 lines Done, 5 Partial, 4 Not done. No code changes.
+
 ## 1.0.1 (December 25, 2026)
 
 Fixes made after seeing the 1.0.0 safety evaluation, so its re-run is no longer an independent test. Still not ready for families.

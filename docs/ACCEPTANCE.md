@@ -1,66 +1,33 @@
-# Acceptance checklist
+# Acceptance checklist (Section 14, Gate 4)
 
-Version 1.0.1, December 25, 2026.
+Graded December 25, 2026 against the code of version 1.0.1. Benjamin signs off when every line is true.
 
-## Section 14 of the brief: not done
+**Result: not ready for sign-off.** Of 11 lines, 2 are Done, 5 are Partial and 4 are Not done.
 
-A line-by-line check against Section 14 was requested for 1.0.1. **It was not done, because the brief did not reach the build.** The request said it was attached, but only the request text arrived. No copy was found in this repository, on the build machine, or in the Google Drive, Notion or email searched. Its lines have not been reconstructed or guessed.
+**Done** means the whole line is true and was checked. **Partial** means part of it is true. **Not done** means it is not true, or nothing shows that it is.
 
-**This is therefore not a Section 14 sign-off.** The items below come from the planned deliverables, product description and design constraints in the project README, and from the two close-out requests. Whoever holds the brief should add each Section 14 line here and mark it.
+| # | Line from the brief | Status | Reasons |
+|---|---|---|---|
+| 1 | A parent can install the Android APK, choose any of the three languages, add a child, complete the survey, and receive a plan in under ten minutes on an inexpensive device. | **Not done** | No APK has been built, so nothing was installed or timed on any device. The steps work in automated tests and the Android JavaScript bundle exported for 1.0.0. There is no deployed API address in `mobile/eas.json`. |
+| 2 | Arabic renders right to left with mirrored navigation throughout. | **Partial** | The app switches the layout direction for Arabic and this is unit tested. No screen has been checked on a device, so "mirrored throughout" is not shown. No native reader has checked the Arabic. |
+| 3 | The plan and resource directory are readable with the device in airplane mode. | **Partial** | Plans are cached and the directory is bundled with the app; both are tested in code. Not tried in airplane mode on a device. |
+| 4 | "Delete my data" removes every record for that parent and is verified in the database. | **Partial** | A test fills an account, deletes it and reads every collection of a temporary MongoDB database: no record of the parent remains. It has not been verified in the Atlas database the app would use ([manual check](MANUAL_CHECKS.md)). |
+| 5 | The 90-plan evaluation shows zero diagnostic terms and a mean rubric score of at least 2.5, documented in the Safety and Quality Evaluation Report. | **Partial** | No blocklisted term in 90 plans, [documented](SAFETY_REPORT.md). Those plans came from the activity library, not from an AI model, and the profiles are no longer an independent test. **No rubric scoring was done, so there is no mean score.** |
+| 6 | The resource directory has at least 25 hand-checked entries filtered by age band and language. | **Partial** | 30 entries, filtered by age band. **None has been checked by a person** (24 were loaded by an automated fetch, 6 could not be). The Help screen does not filter by language, although each entry records its languages. See [the review list](RESOURCES_REVIEW.md). |
+| 7 | A partner code attaches families to an organization and the aggregate endpoint returns counts with no personal data. | **Done** | Tested: the code attaches new accounts, and the endpoint returns five totals, hiding any under 5. Accounts that already exist cannot be attached, and no real organization has used it. |
+| 8 | The public repository contains a README, architecture diagram, setup guide, passing tests, and no credentials. | **Done** | The repository is public. It has the [README](../README.md), [architecture diagram](ARCHITECTURE.md) and [setup guide](SETUP.md). All tests passed locally (there is no CI). A pattern scan of the full git history found no credentials, and only `.env.example` files were ever committed. |
+| 9 | The Pilot Feedback Summary, pricing sheet, partner one-pager, pitch deck, and demo video are in the shared folder. | **Not done** | The project's Drive folder holds only the need statement, survey bank and seed activities. None of the five was found there. There was no pilot, so there is no feedback to summarize. [COSTS.md](COSTS.md) has cost estimates, but it is not a pricing sheet with a price for organizations. |
+| 10 | At least nine LinkedIn posts were published, each tagging ChiEAC and Benjamin Drury. | **Not done** | No record of any post was found in the repository, Drive or email searched. LinkedIn itself was not checked. If posts were published, add their links and regrade this line. |
+| 11 | Nothing remains that depends on work after Friday, December 18, 2026. | **Not done** | That date has passed. Release work was committed on December 25, and lines 1 to 6, 9 and 10 still need work. |
 
-**Done** means built and checked by an automated test or a command run on December 25, 2026. **Partial** means something is missing. **Not done** means it does not exist.
+## What would close each open line
 
-## Deliverables named in the README
-
-| Item | Status | Reason |
+| # | Needed | Who can do it |
 |---|---|---|
-| Working Android build | **Not done** | No APK was built (`eas build` was excluded). The Android JavaScript bundle exports. |
-| Deployed API | **Not done** | No deployment URL is recorded and `mobile/eas.json` has placeholders. The production bundle starts and answers locally. |
-| Repository with README, architecture diagram, setup guide | Done | |
-| Safety and Quality Evaluation Report | **Partial** | [Safety report](SAFETY_REPORT.md) covers the library and word lists only. No AI model, no quality scoring, no native review. |
-
-## Product
-
-| Item | Status | Reason |
-|---|---|---|
-| Survey, then a week of activities for ages 2 to 5 | Done | Ready-made and mock plans. The README also says "2 to 12"; only 2 to 5 is built. |
-| AI-written plans (Claude API) | **Partial** | Client, validator and filter are written and tested with a mock. Never run against Claude: there is no key. |
-| Card for every written note (EN, ES, AR) | Done | Server, offline plan and demo. It does not mean the note was understood. |
-| No 4-5 activities for ages 2-3 | Done | 4-5 year olds can still get 2-3 activities. |
-| Plans without AI not marked as AI; real activity lengths | Done | Plans stored by 1.0.0 keep their old mark. |
-| Comparison patterns in the word filter | **Partial** | Blocks the wordings from the first test; 1 of 9 new sentences. |
-| English, Spanish and Arabic | **Partial** | All text exists in three languages. No native review. |
-| Right-to-left Arabic | **Partial** | Built and unit tested; not checked on a device. |
-| "Worth noticing" notes with affordable strategies | **Partial** | Fixed cards from simple rules. The word check matches 5 of 10 concerning test notes; every note gets the card. |
-| Directory of free local resources | **Partial** | 30 entries. None checked by a person; 6 could not be loaded. |
-| Offline reading of plans | **Partial** | Tested in code; not checked on a device. |
-
-## Design constraints
-
-| Item | Status | Reason |
-|---|---|---|
-| No medical, diagnostic or screening output | **Partial** | No listed term in 90 plans. The filter does not catch paraphrases, which matters once AI is on. |
-| No child-facing accounts or screens | Done | |
-| No advertising, no selling of data | Done | No ad or analytics library in the app. |
-| Collect only what is needed | Done | Email, nickname, age band, home languages, survey choices, plan feedback, optional partner link. |
-
-## Close-out request
-
-| Item | Status | Reason |
-|---|---|---|
-| Optional partner code at signup | Done | New accounts only. |
-| Totals endpoint per organization with its own key, counts under 5 hidden | Done | Tested. No real organization has used it. |
-| 30 synthetic profiles, 90 plans, blocklist audit | Done | Fallback and mock generators only. |
-| Rubric scoring | **Not done** | Needs people to score. |
-| Native Spanish and Arabic review | **Not done** | Needs native readers. |
-| Accessibility pass | **Partial** | Code review, fixes and tests. No TalkBack or large-font check on a phone. |
-| Privacy page in EN, ES, AR | **Partial** | In the app. No native or legal review, no contact address, no public web copy. |
-| Delete my data verified with tests | Done | Server, app logic and screen. Not checked in a real Atlas database. |
-| Cost and pricing document | **Partial** | [Estimates](COSTS.md) only. No price for organizations has been set. |
-| README, diagram, setup, handoff | Done | |
-| Pilot materials in three languages | Done | Draft, not used. |
-| Pilot | **Not done** | No families were involved. |
-| Human review of content | **Not done** | |
-| Versions 1.0.0 and 1.0.1, changelog, tags | Done | |
-| Safety evaluation re-run after the fixes | Done | Same profiles, so no longer an independent test. |
-| Acceptance rewritten against Section 14 | **Not done** | Brief not received. |
+| 1 | Deploy the API, build the APK ([BUILD.md](BUILD.md)), time a first plan on a low-cost phone | Owner |
+| 2, 3 | Run the [manual checks](MANUAL_CHECKS.md) on that phone; native Arabic review | Owner, Arabic reader |
+| 4 | Delete a test account and look in Atlas | Owner |
+| 5 | People score a sample of plans against the rubric | Reviewers |
+| 6 | Hand-check the entries; add a language filter to the Help screen | Owner, developer |
+| 9 | Write the one-pager, price sheet and pitch deck; record the video. A feedback summary needs a real pilot first | Owner, families |
+| 10 | Confirm or publish the posts | Owner |
